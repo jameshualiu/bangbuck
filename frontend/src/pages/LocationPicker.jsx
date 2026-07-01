@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Map from '../components/Map'
 import Navbar from '../components/Navbar'
 import api from '../api'
+import { useDarkMode } from '../hooks/useDarkMode'
 
 const RADIUS_OPTIONS = [1, 3, 5, 10, 25]
 
@@ -18,6 +19,7 @@ export default function LocationPicker() {
   const [activeIndex, setActiveIndex] = useState(-1)
   const [showDropdown, setShowDropdown] = useState(false)
   const [geoLoading, setGeoLoading] = useState(false)
+  const [dark] = useDarkMode()
   const debounceRef = useRef(null)
   const containerRef = useRef(null)
   const abortRef = useRef(null)
@@ -40,7 +42,7 @@ export default function LocationPicker() {
   const radius = RADIUS_OPTIONS[radiusIndex]
   const radiusMeters = radius * 1609.34
   const sliderPct = (radiusIndex / (RADIUS_OPTIONS.length - 1)) * 100
-  const sliderTrack = `linear-gradient(to right, #4f51a8 0%, #4f51a8 ${sliderPct}%, #ece4ff ${sliderPct}%, #ece4ff 100%)`
+  const sliderTrack = `linear-gradient(to right, #4f51a8 0%, #4f51a8 ${sliderPct}%, var(--bg-hover) ${sliderPct}%, var(--bg-hover) 100%)`
 
   function getRecentLocations() {
     try {
@@ -280,19 +282,19 @@ export default function LocationPicker() {
   const locationDisplay = textInput.trim() || label || 'Click the map or type below'
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: '#f1ebff' }}>
+    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)' }}>
       <Navbar />
 
       {/* Body */}
       <div className="flex flex-1 overflow-hidden">
 
         {/* Map pane */}
-        <div className="flex-1 relative border-r overflow-hidden" style={{ borderColor: '#cbb2fe' }}>
+        <div className="flex-1 relative border-r overflow-hidden" style={{ borderColor: 'var(--border-accent)' }}>
           <Map
             center={center}
             markerPos={markerPos}
             onMapClick={loading ? null : handleMapClick}
-            lightTheme
+            lightTheme={!dark}
             radiusMeters={markerPos ? radiusMeters : 0}
             className="w-full h-full"
             style={{ borderRadius: 0 }}
@@ -305,8 +307,8 @@ export default function LocationPicker() {
             className="absolute left-[18px] bottom-[18px] z-[400] text-[11px] px-[10px] py-[6px] rounded-[8px]"
             style={{
               fontFamily: "'SF Mono', ui-monospace, monospace",
-              color: '#2a2356',
-              backgroundColor: 'rgba(255,255,255,0.85)',
+              color: 'var(--map-chip-text)',
+              backgroundColor: 'var(--map-chip-bg)',
             }}
           >
             {radius} mi radius{label ? ` · ${label}` : ''}
@@ -316,27 +318,27 @@ export default function LocationPicker() {
         {/* Control panel */}
         <div
           className="shrink-0 overflow-y-auto px-7 py-8"
-          style={{ width: '380px', backgroundColor: '#f1ebff' }}
+          style={{ width: '380px', backgroundColor: 'var(--bg)' }}
         >
-          <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: '#2a2356' }}>
+          <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
             Find the best protein value
           </h1>
-          <p className="text-[14px] mt-[6px] mb-[26px]" style={{ color: '#8a86b8' }}>
+          <p className="text-[14px] mt-[6px] mb-[26px]" style={{ color: 'var(--text-muted)' }}>
             Drop a pin or search your neighborhood
           </p>
 
           {/* Location field */}
-          <label className="block text-[12px] font-semibold mb-2" style={{ color: '#8a86b8' }}>
+          <label className="block text-[12px] font-semibold mb-2" style={{ color: 'var(--text-muted)' }}>
             Location
           </label>
           <div ref={containerRef} className="relative">
             <div
-              className="flex items-center gap-[10px] rounded-[12px] border px-[14px] py-[13px] bg-white"
-              style={{ borderColor: showDropdown ? '#4f51a8' : '#cbb2fe' }}
+              className="flex items-center gap-[10px] rounded-[12px] border px-[14px] py-[13px]"
+              style={{ background: 'var(--surface)', borderColor: showDropdown ? 'var(--accent)' : 'var(--border-accent)' }}
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" stroke="#757bc8" strokeWidth="2" strokeLinejoin="round" />
-                <circle cx="12" cy="10" r="2.4" stroke="#757bc8" strokeWidth="2" />
+                <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" stroke="var(--accent-light)" strokeWidth="2" strokeLinejoin="round" />
+                <circle cx="12" cy="10" r="2.4" stroke="var(--accent-light)" strokeWidth="2" />
               </svg>
               <input
                 role="combobox"
@@ -351,10 +353,10 @@ export default function LocationPicker() {
                 onFocus={handleFocus}
                 onBlur={handleBlur}
                 onKeyDown={handleKeyDown}
-                className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[#aaa4cf]"
-                style={{ color: '#2a2356' }}
+                className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[var(--text-faint)]"
+                style={{ color: 'var(--text-primary)' }}
               />
-              <div style={{ width: 1, height: 18, background: '#e8e0ff', flexShrink: 0 }} />
+              <div style={{ width: 1, height: 18, background: 'var(--border)', flexShrink: 0 }} />
               <button
                 type="button"
                 onClick={handleUseMyLocation}
@@ -399,17 +401,18 @@ export default function LocationPicker() {
               <div
                 id="location-suggestions"
                 role="listbox"
-                className="absolute left-0 right-0 bg-white rounded-[12px] overflow-hidden z-50"
+                className="absolute left-0 right-0 rounded-[12px] overflow-hidden z-50"
                 style={{
                   top: 'calc(100% + 6px)',
-                  border: '1px solid #cbb2fe',
+                  background: 'var(--surface)',
+                  border: '1px solid var(--border-accent)',
                   boxShadow: '0 8px 24px rgba(79,81,168,0.12)',
                 }}
               >
                 {suggestions[0]?.kind === 'recent' && (
                   <div
                     className="px-[14px] pt-[8px] pb-[4px] text-[11px] font-semibold"
-                    style={{ color: '#aaa4cf' }}
+                    style={{ color: 'var(--text-faint)' }}
                   >
                     Recent
                   </div>
@@ -424,26 +427,26 @@ export default function LocationPicker() {
                     onMouseDown={() => handleSelectSuggestion(s)}
                     className="flex items-start gap-[10px] px-[14px] py-[10px] cursor-pointer"
                     style={{
-                      borderBottom: i < suggestions.length - 1 ? '1px solid #f0eaff' : 'none',
-                      backgroundColor: i === activeIndex ? '#f5f0ff' : 'white',
+                      borderBottom: i < suggestions.length - 1 ? '1px solid var(--border)' : 'none',
+                      backgroundColor: i === activeIndex ? 'var(--bg-subtle)' : 'var(--surface)',
                     }}
                   >
                     {s.kind === 'recent' ? (
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ marginTop: 2, flexShrink: 0 }}>
-                        <path d="M12 8v4l3 3" stroke="#aaa4cf" strokeWidth="2" strokeLinecap="round" />
-                        <circle cx="12" cy="12" r="9" stroke="#aaa4cf" strokeWidth="2" />
+                        <path d="M12 8v4l3 3" stroke="var(--text-faint)" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="12" cy="12" r="9" stroke="var(--text-faint)" strokeWidth="2" />
                       </svg>
                     ) : (
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" style={{ marginTop: 2, flexShrink: 0 }}>
-                        <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" stroke="#aaa4cf" strokeWidth="2" strokeLinejoin="round" />
+                        <path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z" stroke="var(--text-faint)" strokeWidth="2" strokeLinejoin="round" />
                       </svg>
                     )}
                     <div>
-                      <div className="text-[13px] font-semibold" style={{ color: '#2a2356' }}>
+                      <div className="text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
                         {s.label}
                       </div>
                       {s.subtitle && (
-                        <div className="text-[11px] mt-[1px]" style={{ color: '#8a86b8' }}>
+                        <div className="text-[11px] mt-[1px]" style={{ color: 'var(--text-muted)' }}>
                           {s.subtitle}
                         </div>
                       )}
@@ -454,7 +457,7 @@ export default function LocationPicker() {
                 {suggestions[0]?.kind === 'nominatim' && (
                   <div
                     className="px-[12px] py-[6px] text-[10px] text-right"
-                    style={{ color: '#aaa4cf', backgroundColor: '#faf8ff', borderTop: '1px solid #f0eaff' }}
+                    style={{ color: 'var(--text-faint)', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border)' }}
                   >
                     Powered by OpenStreetMap
                   </div>
@@ -465,8 +468,8 @@ export default function LocationPicker() {
 
           {/* Radius slider */}
           <div className="flex items-baseline justify-between mt-7 mb-3">
-            <span className="text-[13px]" style={{ color: '#8a86b8' }}>Search radius</span>
-            <span className="text-[18px] font-bold" style={{ color: '#2a2356' }}>{radius} mi</span>
+            <span className="text-[13px]" style={{ color: 'var(--text-muted)' }}>Search radius</span>
+            <span className="text-[18px] font-bold" style={{ color: 'var(--text-primary)' }}>{radius} mi</span>
           </div>
           <input
             type="range"
@@ -483,7 +486,7 @@ export default function LocationPicker() {
               <span
                 key={r}
                 className="text-[11px] font-medium cursor-pointer"
-                style={{ color: i === radiusIndex ? '#4f51a8' : '#aaa4cf' }}
+                style={{ color: i === radiusIndex ? 'var(--accent)' : 'var(--text-faint)' }}
                 onClick={() => setRadiusIndex(i)}
               >
                 {r} mi
