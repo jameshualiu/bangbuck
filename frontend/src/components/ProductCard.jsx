@@ -69,8 +69,8 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
 
   return (
     <div
-      className="bg-white border rounded-2xl p-[18px] flex flex-col gap-[14px]"
-      style={{ borderColor: '#e1d5fb', boxShadow: '0 1px 3px rgba(42,35,86,0.07)' }}
+      className="border rounded-2xl p-[18px] flex flex-col gap-[14px]"
+      style={{ borderColor: 'var(--border)', boxShadow: '0 1px 3px rgba(42,35,86,0.07)', background: 'var(--surface)' }}
     >
       {/* Header row */}
       <div className="flex items-start justify-between gap-[14px]">
@@ -81,18 +81,18 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           >
             {tier.label}
           </span>
-          <p className="text-[15px] font-semibold leading-[1.3] mt-0.5" style={{ color: '#2a2356' }}>
+          <p className="text-[15px] font-semibold leading-[1.3] mt-0.5" style={{ color: 'var(--text-primary)' }}>
             {name}
           </p>
-          <p className="text-[12.5px]" style={{ color: '#8a86b8' }}>
+          <p className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
             {result.store_name} · {result.unit}
           </p>
           <p className="text-[12.5px]">
-            <span className="font-semibold" style={{ color: '#524d8a' }}>
+            <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
               ${result.price_per_unit?.toFixed(2)} / {result.unit}
             </span>
             {result.price_per_protein_gram > 0 && (
-              <span style={{ color: '#8a86b8' }}>
+              <span style={{ color: 'var(--text-muted)' }}>
                 {' '}· ${result.price_per_protein_gram.toFixed(4)}/g protein
               </span>
             )}
@@ -105,7 +105,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           >
             {typeof result.score === 'number' ? result.score.toFixed(2) : result.score}
           </span>
-          <span className="text-[10px] tracking-[0.04em] uppercase" style={{ color: '#aaa4cf' }}>
+          <span className="text-[10px] tracking-[0.04em] uppercase" style={{ color: 'var(--text-faint)' }}>
             VALUE
           </span>
         </div>
@@ -115,21 +115,21 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
       <div>
         <div
           className="grid grid-cols-4 rounded-[12px] overflow-hidden border"
-          style={{ backgroundColor: '#f5f1ff', borderColor: '#ece4ff' }}
+          style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--bg-hover)' }}
         >
           {macros.map((cell, i) => (
             <div
               key={cell.label}
               className={`flex flex-col items-center py-[11px] px-[6px] text-center ${i < macros.length - 1 ? 'border-r' : ''}`}
               style={{
-                borderColor: '#ece4ff',
+                borderColor: 'var(--bg-hover)',
                 backgroundColor: cell.protein ? 'rgba(79,158,106,0.08)' : undefined,
               }}
             >
               <span
                 className="text-[16px] leading-none"
                 style={{
-                  color: cell.protein ? '#2a2356' : '#524d8a',
+                  color: cell.protein ? 'var(--text-primary)' : 'var(--text-secondary)',
                   fontWeight: cell.protein ? 800 : 700,
                 }}
               >
@@ -137,19 +137,19 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
               </span>
               <span
                 className="text-[9.5px] font-semibold uppercase tracking-wide mt-1"
-                style={{ color: '#aaa4cf' }}
+                style={{ color: 'var(--text-faint)' }}
               >
                 {cell.label}
               </span>
             </div>
           ))}
         </div>
-        <p className="text-[9px] text-right mt-1" style={{ color: '#aaa4cf' }}>per 100g</p>
+        <p className="text-[9px] text-right mt-1" style={{ color: 'var(--text-faint)' }}>per 100g</p>
       </div>
 
       {/* Protein density bar */}
       <div className="flex items-center gap-[10px]">
-        <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: '#ece4ff' }}>
+        <div className="flex-1 h-2 rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-hover)' }}>
           <div
             className="h-full rounded-full"
             style={{ width: `${barPct}%`, backgroundColor: barColor }}
@@ -168,7 +168,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           className="text-[12.5px] font-semibold px-[14px] py-2 rounded-[10px] transition-colors"
           style={saved
             ? { backgroundColor: 'rgba(117,123,200,0.18)', color: '#4f51a8' }
-            : { backgroundColor: '#ece4ff', color: '#2a2356' }
+            : { backgroundColor: 'var(--bg-hover)', color: 'var(--text-primary)' }
           }
         >
           {saved ? '✓ Saved' : saving ? 'Saving…' : '+ Save'}
@@ -178,7 +178,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           target="_blank"
           rel="noopener noreferrer"
           className="ml-auto inline-flex items-center gap-[5px] text-[12.5px] font-bold px-[14px] py-2 rounded-[10px] no-underline transition-colors hover:opacity-90"
-          style={{ backgroundColor: '#4f51a8', color: '#f1ebff' }}
+          style={{ backgroundColor: '#4f51a8', color: 'var(--bg)' }}
         >
           View at {result.store_name}
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
