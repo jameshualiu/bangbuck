@@ -136,9 +136,9 @@ export default function Results() {
       {/* Search input */}
       <div
         className="flex-1 flex items-center gap-2 px-[14px] py-[10px] rounded-[12px] border"
-        style={{ backgroundColor: '#f5f1ff', borderColor: '#cbb2fe' }}
+        style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-accent)' }}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a2356" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
         </svg>
         <input
@@ -148,11 +148,11 @@ export default function Results() {
           onKeyDown={e => e.key === 'Enter' && handleSearch()}
           disabled={searching}
           placeholder="Search for a food item…"
-          className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[#aaa4cf] disabled:opacity-50"
-          style={{ color: '#2a2356' }}
+          className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[var(--text-faint)] disabled:opacity-50"
+          style={{ color: 'var(--text-primary)' }}
         />
         {searching && (
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a86b8" strokeWidth="2" strokeLinecap="round" className="animate-spin" style={{ flexShrink: 0 }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="2" strokeLinecap="round" className="animate-spin" style={{ flexShrink: 0 }}>
             <path d="M21 12a9 9 0 1 1-6.219-8.56" />
           </svg>
         )}
@@ -168,44 +168,44 @@ export default function Results() {
           style={{
             width: '42px', height: '42px',
             ...(locOpen
-              ? { backgroundColor: '#ece4ff', borderColor: '#4f51a8' }
-              : { backgroundColor: '#f5f1ff', borderColor: '#cbb2fe' })
+              ? { backgroundColor: 'var(--bg-hover)', borderColor: 'var(--accent)' }
+              : { backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-accent)' })
           }}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#524d8a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" />
           </svg>
         </button>
         {locOpen && (
           <div
-            className="absolute bg-white rounded-[14px] border"
-            style={{ top: 'calc(100% + 8px)', right: 0, width: '260px', zIndex: 50, borderColor: '#cbb2fe', boxShadow: '0 16px 36px rgba(42,35,86,0.24)' }}
+            className="absolute rounded-[14px] border"
+            style={{ top: 'calc(100% + 8px)', right: 0, width: '260px', zIndex: 50, backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 16px 36px rgba(42,35,86,0.24)' }}
           >
-            <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-4 pb-2" style={{ color: '#aaa4cf' }}>
+            <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-4 pb-2" style={{ color: 'var(--text-faint)' }}>
               SHOPPING NEAR
             </p>
             <button
-              className="w-full text-left px-4 py-3 text-[13px] font-semibold flex items-center justify-between transition-colors hover:bg-[#f5f1ff]"
-              style={{ color: '#2a2356' }}
+              className="w-full text-left px-4 py-3 text-[13px] font-semibold flex items-center justify-between transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: 'var(--text-primary)' }}
               onClick={() => setLocOpen(false)}
             >
               <span className="truncate pr-2">{locationLabel || 'Current location'}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4f51a8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </button>
 
             {recentLocations.filter(l => l.zip_code !== zip_code).length > 0 && (
               <>
-                <div className="border-t mx-4 mt-1 mb-1" style={{ borderColor: '#ece4ff' }} />
-                <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-2 pb-1" style={{ color: '#aaa4cf' }}>
+                <div className="border-t mx-4 mt-1 mb-1" style={{ borderColor: 'var(--bg-hover)' }} />
+                <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-2 pb-1" style={{ color: 'var(--text-faint)' }}>
                   RECENT
                 </p>
                 {recentLocations.filter(l => l.zip_code !== zip_code).map(loc => (
                   <button
                     key={loc.zip_code}
-                    className="w-full text-left px-4 py-[9px] text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-[#f5f1ff]"
-                    style={{ color: '#524d8a' }}
+                    className="w-full text-left px-4 py-[9px] text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-[var(--bg-subtle)]"
+                    style={{ color: 'var(--text-secondary)' }}
                     onClick={() => {
                       setLocOpen(false)
                       navigate('/stores', { state: { stores: loc.stores, lat: loc.lat, lng: loc.lng, zip_code: loc.zip_code, locationLabel: loc.locationLabel } })
@@ -220,10 +220,10 @@ export default function Results() {
               </>
             )}
 
-            <div className="border-t mx-4 mt-1" style={{ borderColor: '#ece4ff' }} />
+            <div className="border-t mx-4 mt-1" style={{ borderColor: 'var(--bg-hover)' }} />
             <button
-              className="w-full text-left px-4 py-3 pb-4 text-[13px] font-medium transition-colors hover:bg-[#f5f1ff]"
-              style={{ color: '#4f51a8' }}
+              className="w-full text-left px-4 py-3 pb-4 text-[13px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+              style={{ color: 'var(--accent)' }}
               onClick={() => { setLocOpen(false); navigate('/') }}
             >
               New location →
@@ -235,7 +235,7 @@ export default function Results() {
   )
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: '#f5f1ff' }}>
+    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-subtle)' }}>
       <Navbar center={centerSlot} savedCount={savedCount} onLoginClick={() => setPendingItem('auth')} />
 
       {/* Body: sidebar + main */}
@@ -243,12 +243,12 @@ export default function Results() {
 
         {/* Sidebar */}
         <aside
-          className="w-[300px] bg-white shrink-0 border-r overflow-y-auto flex flex-col gap-6 px-[22px] py-6"
-          style={{ borderColor: '#e1d5fb' }}
+          className="w-[300px] shrink-0 border-r overflow-y-auto flex flex-col gap-6 px-[22px] py-6"
+          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         >
           {/* Sort */}
           <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: '#aaa4cf' }}>
+            <p className="text-[12px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: 'var(--text-faint)' }}>
               SORT BY
             </p>
             <div className="flex flex-col gap-2" role="radiogroup" aria-label="Sort by">
@@ -262,8 +262,8 @@ export default function Results() {
                   onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSort(opt.key)}
                   className="text-[13px] font-semibold px-[14px] py-[9px] rounded-[10px] text-left transition-colors"
                   style={sort === opt.key
-                    ? { backgroundColor: '#ddbdfc', color: '#2a2356' }
-                    : { backgroundColor: '#f5f1ff', color: '#8a86b8' }
+                    ? { backgroundColor: '#ddbdfc', color: 'var(--text-primary)' }
+                    : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }
                   }
                 >
                   {opt.label}
@@ -275,14 +275,14 @@ export default function Results() {
           {/* Tier filter */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <p className="text-[12px] font-bold uppercase tracking-[0.06em]" style={{ color: '#aaa4cf' }}>
+              <p className="text-[12px] font-bold uppercase tracking-[0.06em]" style={{ color: 'var(--text-faint)' }}>
                 VALUE TIER
               </p>
               {selectedTiers.size > 0 && (
                 <button
                   onClick={() => setSelectedTiers(new Set())}
                   className="text-[12px] font-semibold"
-                  style={{ color: '#4f51a8' }}
+                  style={{ color: 'var(--accent)' }}
                 >
                   Clear
                 </button>
@@ -311,12 +311,12 @@ export default function Results() {
                 onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSelectedTiers(new Set())}
                 className="flex items-center gap-2 text-[13px] font-semibold px-[11px] py-[9px] rounded-[10px] text-left transition-colors"
                 style={selectedTiers.size === 0
-                  ? { border: '1px solid #4f51a8', backgroundColor: 'rgba(79,81,168,0.08)', color: '#2a2356' }
-                  : { border: '1px solid transparent', color: '#2a2356' }
+                  ? { border: '1px solid var(--accent)', backgroundColor: 'rgba(79,81,168,0.08)', color: 'var(--text-primary)' }
+                  : { border: '1px solid transparent', color: 'var(--text-primary)' }
                 }
               >
                 <span className="flex-1">All foods</span>
-                <span style={{ opacity: 0.55, color: '#2a2356' }}>{results.length}</span>
+                <span style={{ opacity: 0.55, color: 'var(--text-primary)' }}>{results.length}</span>
               </button>
 
               {TIER_ORDER.filter(t => tierCounts[t] > 0).map(t => {
@@ -333,13 +333,13 @@ export default function Results() {
                     onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && toggleTier(t)}
                     className="flex items-center gap-2 text-[13px] font-semibold px-[11px] py-[9px] rounded-[10px] text-left transition-colors"
                     style={active
-                      ? { border: `1px solid ${color}`, backgroundColor: `${color}1e`, color: '#2a2356' }
-                      : { border: '1px solid transparent', color: '#2a2356' }
+                      ? { border: `1px solid ${color}`, backgroundColor: `${color}1e`, color: 'var(--text-primary)' }
+                      : { border: '1px solid transparent', color: 'var(--text-primary)' }
                     }
                   >
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
                     <span className="flex-1">{label}</span>
-                    <span style={{ opacity: 0.55, color: '#2a2356' }}>{tierCounts[t]}</span>
+                    <span style={{ opacity: 0.55, color: 'var(--text-primary)' }}>{tierCounts[t]}</span>
                   </button>
                 )
               })}
@@ -347,11 +347,11 @@ export default function Results() {
           </div>
 
           {/* Score explainer */}
-          <div className="rounded-[14px] border p-4" style={{ backgroundColor: '#f5f1ff', borderColor: '#e1d5fb' }}>
-            <p className="text-[13px] font-bold mb-2" style={{ color: '#2a2356' }}>
+          <div className="rounded-[14px] border p-4" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)' }}>
+            <p className="text-[13px] font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
               What the value score means
             </p>
-            <p className="text-[11.5px] leading-[1.5] mb-3" style={{ color: '#8a86b8' }}>
+            <p className="text-[11.5px] leading-[1.5] mb-3" style={{ color: 'var(--text-muted)' }}>
               A 0–1 score balancing protein you get against what you pay — penalised for excess sugar and heavy processing.
             </p>
             <div className="flex flex-col gap-1.5 mb-3">
@@ -363,12 +363,12 @@ export default function Results() {
                   >
                     {TIERS[t].label}
                   </span>
-                  <span className="text-[10.5px]" style={{ color: '#aaa4cf' }}>{TIERS[t].range}</span>
+                  <span className="text-[10.5px]" style={{ color: 'var(--text-faint)' }}>{TIERS[t].range}</span>
                 </div>
               ))}
             </div>
-            <div className="pt-3 border-t" style={{ borderColor: '#ece4ff' }}>
-              <p className="text-[11px]" style={{ color: '#8a86b8' }}>
+            <div className="pt-3 border-t" style={{ borderColor: 'var(--bg-hover)' }}>
+              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
                 <strong>Quick read:</strong> aim for ~1g protein per 10–15 cal, and protein higher than sugar.
               </p>
             </div>
@@ -378,10 +378,10 @@ export default function Results() {
         {/* Main */}
         <main className="flex-1 overflow-y-auto px-7 py-6 pb-10">
           <div className="mb-5">
-            <h1 className="text-[20px] font-bold tracking-[-0.02em]" style={{ color: '#2a2356' }}>
+            <h1 className="text-[20px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
               High-protein picks near {locationLabel || 'you'}
             </h1>
-            <p className="text-[13px] mt-1" aria-live="polite" style={{ color: '#8a86b8' }}>
+            <p className="text-[13px] mt-1" aria-live="polite" style={{ color: 'var(--text-muted)' }}>
               {selectedTiers.size > 0
                 ? `${filtered.length} of ${results.length} foods · ${selectedTiers.size} tier${selectedTiers.size > 1 ? 's' : ''} selected`
                 : `${results.length} foods ranked · per 100g`
@@ -391,7 +391,7 @@ export default function Results() {
 
           {selectedTiers.size > 0 && (
             <div className="flex flex-wrap items-center gap-2 mb-[18px]">
-              <span className="text-[12px] font-semibold" style={{ color: '#8a86b8' }}>Filtered by</span>
+              <span className="text-[12px] font-semibold" style={{ color: 'var(--text-muted)' }}>Filtered by</span>
               {[...selectedTiers].map(t => (
                 <button
                   key={t}
@@ -401,7 +401,7 @@ export default function Results() {
                   onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && toggleTier(t)}
                   className="inline-flex items-center gap-[7px] text-[12px] font-semibold px-[10px] py-[5px] rounded-full transition-opacity hover:opacity-70"
                   style={{
-                    color: '#2a2356',
+                    color: 'var(--text-primary)',
                     backgroundColor: `${TIERS[t]?.color}24`,
                     border: `1px solid ${TIERS[t]?.color}66`,
                   }}
@@ -416,7 +416,7 @@ export default function Results() {
               <button
                 onClick={() => setSelectedTiers(new Set())}
                 className="text-[12px] font-semibold"
-                style={{ color: '#4f51a8' }}
+                style={{ color: 'var(--accent)' }}
               >
                 Clear all
               </button>
@@ -424,21 +424,21 @@ export default function Results() {
           )}
 
           {results.length === 0 ? (
-            <p style={{ color: '#8a86b8' }}>
+            <p style={{ color: 'var(--text-muted)' }}>
               No results found. Try a different search term or select more stores.
             </p>
           ) : filtered.length === 0 ? (
             <div
               className="flex flex-col items-center text-center rounded-[16px] border py-14 px-6"
-              style={{ backgroundColor: 'white', borderColor: '#e1d5fb' }}
+              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
             >
-              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: '#ece4ff' }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#4f51a8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--bg-hover)' }}>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
                 </svg>
               </div>
-              <h3 className="text-[17px] font-bold mb-1" style={{ color: '#2a2356' }}>No foods in these tiers</h3>
-              <p className="mb-4" style={{ color: '#8a86b8' }}>Try selecting different tiers or clearing filters.</p>
+              <h3 className="text-[17px] font-bold mb-1" style={{ color: 'var(--text-primary)' }}>No foods in these tiers</h3>
+              <p className="mb-4" style={{ color: 'var(--text-muted)' }}>Try selecting different tiers or clearing filters.</p>
               <button
                 onClick={() => setSelectedTiers(new Set())}
                 className="text-[13px] font-bold px-5 py-2.5 rounded-[11px] text-white transition-opacity hover:opacity-90"
@@ -464,16 +464,16 @@ export default function Results() {
           onClick={e => { if (e.target === e.currentTarget) setPendingItem(null) }}
         >
           <div
-            className="w-full max-w-sm rounded-[20px] p-8 bg-white border"
-            style={{ borderColor: '#e1d5fb', boxShadow: '0 16px 36px rgba(42,35,86,0.18)' }}
+            className="w-full max-w-sm rounded-[20px] p-8 border"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 16px 36px rgba(42,35,86,0.18)' }}
           >
-            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: '#2a2356' }}>
+            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: 'var(--text-primary)' }}>
               {pendingItem === 'auth' ? 'Sign in' : 'Sign in to save'}
             </h2>
-            <p className="text-[14px] mb-6" style={{ color: '#8a86b8' }}>
+            <p className="text-[14px] mb-6" style={{ color: 'var(--text-muted)' }}>
               {pendingItem === 'auth'
                 ? 'Sign in to save items to your list.'
-                : <>Sign in and we'll save <span className="font-semibold" style={{ color: '#4f51a8' }}>{pendingItem.product_name}</span> to your list.</>}
+                : <>Sign in and we'll save <span className="font-semibold" style={{ color: 'var(--accent)' }}>{pendingItem.product_name}</span> to your list.</>}
             </p>
             {loginError && <p className="text-[13px] mb-4" style={{ color: '#c25c5c' }}>{loginError}</p>}
             <form onSubmit={handleLoginAndSave} className="space-y-3">
@@ -484,8 +484,8 @@ export default function Results() {
                 onChange={e => setLoginEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] bg-white outline-none transition-colors focus:border-[#4f51a8] placeholder:text-[#aaa4cf]"
-                style={{ borderColor: '#cbb2fe', color: '#2a2356' }}
+                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
+                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
               />
               <input
                 type="password"
@@ -494,21 +494,21 @@ export default function Results() {
                 onChange={e => setLoginPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] bg-white outline-none transition-colors focus:border-[#4f51a8] placeholder:text-[#aaa4cf]"
-                style={{ borderColor: '#cbb2fe', color: '#2a2356' }}
+                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
+                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
               />
               <button
                 type="submit"
                 disabled={loginLoading}
                 className="w-full py-[14px] rounded-[12px] text-[15px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{ backgroundColor: '#4f51a8', color: '#f1ebff' }}
+                style={{ backgroundColor: '#4f51a8', color: 'var(--bg)' }}
               >
                 {loginLoading ? 'Signing in…' : 'Sign In & Save'}
               </button>
             </form>
-            <p className="text-[13px] text-center mt-4" style={{ color: '#8a86b8' }}>
+            <p className="text-[13px] text-center mt-4" style={{ color: 'var(--text-muted)' }}>
               No account?{' '}
-              <a href="/register" className="font-semibold hover:underline" style={{ color: '#4f51a8' }}>Register</a>
+              <a href="/register" className="font-semibold hover:underline" style={{ color: 'var(--accent)' }}>Register</a>
             </p>
           </div>
         </div>
