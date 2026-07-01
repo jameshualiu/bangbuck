@@ -25,15 +25,15 @@ export default function Register() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: '#f1ebff' }}>
+    <div className="min-h-screen flex items-center justify-center px-4" style={{ backgroundColor: 'var(--bg)' }}>
       <div
-        className="w-full max-w-sm rounded-[20px] p-8 bg-white border"
-        style={{ borderColor: '#e1d5fb', boxShadow: '0 16px 36px rgba(42,35,86,0.10)' }}
+        className="w-full max-w-sm rounded-[20px] p-8 border"
+        style={{ background: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 16px 36px rgba(42,35,86,0.10)' }}
       >
-        <h1 className="text-[26px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: '#2a2356' }}>
+        <h1 className="text-[26px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: 'var(--text-primary)' }}>
           BangBuck
         </h1>
-        <p className="text-[14px] mb-6" style={{ color: '#8a86b8' }}>Create your account</p>
+        <p className="text-[14px] mb-6" style={{ color: 'var(--text-muted)' }}>Create your account</p>
         {error && <p className="text-[13px] mb-4" style={{ color: '#c25c5c' }}>{error}</p>}
         <form onSubmit={handleSubmit} className="space-y-3">
           <input
@@ -43,8 +43,8 @@ export default function Register() {
             onChange={e => setEmail(e.target.value)}
             required
             autoComplete="email"
-            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] bg-white outline-none transition-colors focus:border-[#4f51a8] placeholder:text-[#aaa4cf]"
-            style={{ borderColor: '#cbb2fe', color: '#2a2356' }}
+            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[#aaa4cf]"
+            style={{ background: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
           />
           <input
             type="password"
@@ -54,8 +54,8 @@ export default function Register() {
             minLength={8}
             required
             autoComplete="new-password"
-            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] bg-white outline-none transition-colors focus:border-[#4f51a8] placeholder:text-[#aaa4cf]"
-            style={{ borderColor: '#cbb2fe', color: '#2a2356' }}
+            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[#aaa4cf]"
+            style={{ background: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
           />
           <button
             type="submit"
@@ -66,9 +66,9 @@ export default function Register() {
             {isLoading ? 'Creating account…' : 'Create Account'}
           </button>
         </form>
-        <p className="text-[14px] text-center mt-4" style={{ color: '#8a86b8' }}>
+        <p className="text-[14px] text-center mt-4" style={{ color: 'var(--text-muted)' }}>
           Already have an account?{' '}
-          <Link to="/login" className="font-semibold hover:underline" style={{ color: '#4f51a8' }}>Sign in</Link>
+          <Link to="/login" className="font-semibold hover:underline" style={{ color: 'var(--accent)' }}>Sign in</Link>
         </p>
       </div>
     </div>
