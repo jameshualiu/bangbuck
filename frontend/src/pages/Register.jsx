@@ -43,7 +43,7 @@ export default function Register() {
             onChange={e => setEmail(e.target.value)}
             required
             autoComplete="email"
-            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[#aaa4cf]"
+            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
             style={{ background: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
           />
           <input
@@ -54,7 +54,7 @@ export default function Register() {
             minLength={8}
             required
             autoComplete="new-password"
-            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[#aaa4cf]"
+            className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
             style={{ background: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
           />
           <button
