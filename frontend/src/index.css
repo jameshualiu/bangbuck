@@ -31,3 +31,37 @@ input[type="range"]::-moz-range-thumb {
   box-shadow: 0 2px 6px rgba(79, 81, 168, 0.4);
   cursor: pointer;
 }
+
+:root {
+  --bg: #f1ebff;
+  --bg-subtle: #f5f1ff;
+  --bg-hover: #ece4ff;
+  --surface: #ffffff;
+  --border: #e1d5fb;
+  --border-accent: #cbb2fe;
+  --text-primary: #2a2356;
+  --text-secondary: #524d8a;
+  --text-muted: #8a86b8;
+  --text-faint: #aaa4cf;
+  --accent: #4f51a8;
+  --accent-light: #757bc8;
+  --map-chip-bg: rgba(255, 255, 255, 0.85);
+  --map-chip-text: #2a2356;
+}
+
+html.dark {
+  --bg: #0d0b1a;
+  --bg-subtle: #1e1840;
+  --bg-hover: #2a2356;
+  --surface: #1a1635;
+  --border: #2e2a55;
+  --border-accent: #3d3580;
+  --text-primary: #c8c3f0;
+  --text-secondary: #9b96d8;
+  --text-muted: #7a75b8;
+  --text-faint: #6b65a0;
+  --accent: #9b9fe8;
+  --accent-light: #b8b2f0;
+  --map-chip-bg: rgba(13, 11, 26, 0.82);
+  --map-chip-text: #c8c3f0;
+}
