@@ -13,7 +13,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
   const [saved, setSaved] = useState(false)
   const [saving, setSaving] = useState(false)
 
-  const tier = TIERS[result.tier] || { color: '#aaa4cf', label: result.tier }
+  const tier = TIERS[result.tier] || { color: 'var(--text-faint)', label: result.tier }
 
   const name = result.product_name.length > 55
     ? result.product_name.slice(0, 55) + '…'
