@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { useDarkMode } from './hooks/useDarkMode'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import LocationPicker from './pages/LocationPicker'
@@ -11,6 +12,7 @@ function RequireAuth({ children }) {
 }
 
 export default function App() {
+  useDarkMode()
   return (
     <BrowserRouter>
       <Routes>
