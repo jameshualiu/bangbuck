@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import StoreMap from '../components/Map'
 import Navbar from '../components/Navbar'
 import api from '../api'
+import { useDarkMode } from '../hooks/useDarkMode'
 
 // groupKey: strips branch numbers only — used for grouping stores into chains.
 // Keeps the "Brand - Location" suffix so distinct sub-brands stay separate.
@@ -26,6 +27,7 @@ export default function StoreSearch() {
   const navigate = useNavigate()
   const { stores = [], lat, lng, zip_code, locationLabel } = state || {}
 
+  const [dark] = useDarkMode()
   const [selected, setSelected] = useState(() => new Set(stores.filter(s => s.distance_miles != null).map(s => s.slug)))
   const [query, setQuery] = useState('')
   const [loading, setLoading] = useState(false)
@@ -121,14 +123,14 @@ export default function StoreSearch() {
   }
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: '#f1ebff' }}>
+    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)' }}>
       <Navbar />
 
       {/* Body */}
       <div className="flex flex-1 overflow-hidden">
 
         {/* Map pane */}
-        <div className="flex-1 relative border-r overflow-hidden" style={{ borderColor: '#cbb2fe' }}>
+        <div className="flex-1 relative border-r overflow-hidden" style={{ borderColor: 'var(--border-accent)' }}>
           <StoreMap
             center={center}
             markerPos={center}
@@ -136,7 +138,7 @@ export default function StoreSearch() {
             selectedSlugs={selected}
             onStoreClick={toggleStore}
             showLabels
-            lightTheme
+            lightTheme={!dark}
             className="w-full h-full"
             style={{ borderRadius: 0 }}
           />
@@ -145,8 +147,8 @@ export default function StoreSearch() {
             className="absolute left-[18px] bottom-[18px] z-[400] text-[11px] px-[10px] py-[6px] rounded-[8px]"
             style={{
               fontFamily: "'SF Mono', ui-monospace, monospace",
-              color: '#2a2356',
-              backgroundColor: 'rgba(255,255,255,0.85)',
+              color: 'var(--map-chip-text)',
+              backgroundColor: 'var(--map-chip-bg)',
             }}
           >
             {stores.length} stores · {locationLabel || 'Nearby'}
@@ -156,28 +158,28 @@ export default function StoreSearch() {
         {/* Control panel */}
         <div
           className="shrink-0 overflow-y-auto px-7 py-8 flex flex-col"
-          style={{ width: '380px', backgroundColor: '#f1ebff' }}
+          style={{ width: '380px', backgroundColor: 'var(--bg)' }}
         >
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: '#2a2356' }}>
+              <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
                 {locationLabel || 'Nearby'}
               </h1>
-              <p className="text-[14px] mt-[6px]" style={{ color: '#8a86b8' }}>
+              <p className="text-[14px] mt-[6px]" style={{ color: 'var(--text-muted)' }}>
                 {stores.length} stores found
               </p>
             </div>
             <button
               onClick={() => navigate('/')}
               className="text-[13px] font-semibold transition-opacity hover:opacity-70 shrink-0 mt-1"
-              style={{ color: '#524d8a' }}
+              style={{ color: 'var(--text-secondary)' }}
             >
               ← Back
             </button>
           </div>
 
           {/* Top chains */}
-          <p className="text-[12px] font-semibold mt-7 mb-3" style={{ color: '#8a86b8' }}>
+          <p className="text-[12px] font-semibold mt-7 mb-3" style={{ color: 'var(--text-muted)' }}>
             Select stores to search
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -193,10 +195,10 @@ export default function StoreSearch() {
                   className="px-3 py-2 rounded-[10px] text-[13px] text-left transition-colors"
                   style={
                     allSelected
-                      ? { border: '1.5px solid #4f51a8', backgroundColor: 'rgba(79,81,168,0.08)', color: '#2a2356' }
+                      ? { border: '1.5px solid var(--accent)', backgroundColor: 'rgba(79,81,168,0.08)', color: 'var(--text-primary)' }
                       : someSelected
-                      ? { border: '1.5px solid #4f51a8', backgroundColor: '#ffffff', color: '#2a2356' }
-                      : { border: '1px solid #cbb2fe', backgroundColor: '#ffffff', color: '#8a86b8' }
+                      ? { border: '1.5px solid var(--accent)', backgroundColor: 'var(--surface)', color: 'var(--text-primary)' }
+                      : { border: '1px solid var(--border-accent)', backgroundColor: 'var(--surface)', color: 'var(--text-muted)' }
                   }
                 >
                   <span className="font-semibold flex items-center gap-1 truncate">
@@ -204,11 +206,11 @@ export default function StoreSearch() {
                     {someSelected && (
                       <span
                         className="w-[6px] h-[6px] rounded-full shrink-0"
-                        style={{ backgroundColor: '#4f51a8' }}
+                        style={{ backgroundColor: 'var(--accent)' }}
                       />
                     )}
                   </span>
-                  <span className="block text-[11px]" style={{ color: '#aaa4cf' }}>
+                  <span className="block text-[11px]" style={{ color: 'var(--text-faint)' }}>
                     {chain.count > 1 ? `${chain.count} locations` : '1 location'}
                     {chain.closestMile !== null ? ` · ${chain.closestMile} mi` : ''}
                   </span>
@@ -221,7 +223,7 @@ export default function StoreSearch() {
           {otherStores.length > 0 && (
             <div
               className="mt-3 rounded-[10px] overflow-hidden"
-              style={{ border: '1px dashed #cbb2fe' }}
+              style={{ border: '1px dashed var(--border-accent)' }}
             >
               <button
                 aria-expanded={expandedMore}
@@ -232,7 +234,7 @@ export default function StoreSearch() {
                 className="w-full flex items-center justify-between px-[14px] py-[10px] bg-transparent"
               >
                 <span className="flex items-center gap-2">
-                  <span className="text-[12px] font-semibold" style={{ color: '#524d8a' }}>
+                  <span className="text-[12px] font-semibold" style={{ color: 'var(--text-secondary)' }}>
                     View more stores ({otherStores.length})
                   </span>
                   {(() => {
@@ -240,7 +242,7 @@ export default function StoreSearch() {
                     return n > 0 ? (
                       <span
                         className="text-[11px] font-semibold px-[6px] py-[2px] rounded-full"
-                        style={{ backgroundColor: 'rgba(79,81,168,0.1)', color: '#4f51a8' }}
+                        style={{ backgroundColor: 'rgba(79,81,168,0.1)', color: 'var(--accent)' }}
                       >
                         {n} selected
                       </span>
@@ -249,31 +251,31 @@ export default function StoreSearch() {
                 </span>
                 <span
                   className="text-[13px] transition-transform"
-                  style={{ color: '#8a86b8', display: 'inline-block', transform: expandedMore ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                  style={{ color: 'var(--text-muted)', display: 'inline-block', transform: expandedMore ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 >
                   ↓
                 </span>
               </button>
 
               {expandedMore && (
-                <div style={{ borderTop: '1px solid #e8e0ff', backgroundColor: '#ffffff' }}>
+                <div style={{ borderTop: '1px solid var(--border)', backgroundColor: 'var(--surface)' }}>
                   {/* Search input */}
                   <div className="px-3 pt-3 pb-2">
                     <div
                       className="flex items-center gap-2 rounded-[8px] px-[10px] py-[7px]"
-                      style={{ border: '1px solid #cbb2fe' }}
+                      style={{ border: '1px solid var(--border-accent)' }}
                     >
                       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-                        <circle cx="11" cy="11" r="7" stroke="#aaa4cf" strokeWidth="2" />
-                        <path d="M20 20l-3-3" stroke="#aaa4cf" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="11" cy="11" r="7" stroke="var(--text-faint)" strokeWidth="2" />
+                        <path d="M20 20l-3-3" stroke="var(--text-faint)" strokeWidth="2" strokeLinecap="round" />
                       </svg>
                       <input
                         type="text"
                         placeholder="Search stores…"
                         value={moreSearch}
                         onChange={e => setMoreSearch(e.target.value)}
-                        className="flex-1 text-[13px] bg-transparent outline-none placeholder:text-[#aaa4cf]"
-                        style={{ color: '#2a2356' }}
+                        className="flex-1 text-[13px] bg-transparent outline-none placeholder:text-[var(--text-faint)]"
+                        style={{ color: 'var(--text-primary)' }}
                       />
                     </div>
                   </div>
@@ -298,11 +300,11 @@ export default function StoreSearch() {
                             style={{ accentColor: '#4f51a8' }}
                           />
                           <div>
-                            <div className="text-[13px] font-medium" style={{ color: '#2a2356' }}>
+                            <div className="text-[13px] font-medium" style={{ color: 'var(--text-primary)' }}>
                               {s.store_name}
                             </div>
                             {s.distance_miles != null && (
-                              <div className="text-[11px]" style={{ color: '#aaa4cf' }}>
+                              <div className="text-[11px]" style={{ color: 'var(--text-faint)' }}>
                                 {s.distance_miles} mi
                               </div>
                             )}
@@ -316,16 +318,16 @@ export default function StoreSearch() {
           )}
 
           {/* Search field */}
-          <p className="text-[12px] font-semibold mt-7 mb-2" style={{ color: '#8a86b8' }}>
+          <p className="text-[12px] font-semibold mt-7 mb-2" style={{ color: 'var(--text-muted)' }}>
             What are you shopping for?
           </p>
           <div
-            className="flex items-center gap-[10px] rounded-[12px] border px-[14px] py-[13px] bg-white"
-            style={{ borderColor: '#cbb2fe' }}
+            className="flex items-center gap-[10px] rounded-[12px] border px-[14px] py-[13px]"
+            style={{ borderColor: 'var(--border-accent)', background: 'var(--surface)' }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ flexShrink: 0 }}>
-              <circle cx="11" cy="11" r="7" stroke="#8a86b8" strokeWidth="2" />
-              <path d="M20 20l-3-3" stroke="#8a86b8" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="11" cy="11" r="7" stroke="var(--text-muted)" strokeWidth="2" />
+              <path d="M20 20l-3-3" stroke="var(--text-muted)" strokeWidth="2" strokeLinecap="round" />
             </svg>
             <input
               type="text"
@@ -333,8 +335,8 @@ export default function StoreSearch() {
               value={query}
               onChange={e => setQuery(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleSearch()}
-              className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[#aaa4cf]"
-              style={{ color: '#2a2356' }}
+              className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[var(--text-faint)]"
+              style={{ color: 'var(--text-primary)' }}
             />
           </div>
 
