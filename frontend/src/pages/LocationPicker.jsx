@@ -504,7 +504,7 @@ export default function LocationPicker() {
             onClick={handleFindStores}
             disabled={loading}
             className="w-full mt-8 py-[15px] rounded-[12px] text-[15px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
-            style={{ backgroundColor: '#4f51a8', color: '#f1ebff' }}
+            style={{ backgroundColor: '#4f51a8', color: 'var(--bg)' }}
           >
             {loading ? 'Finding stores…' : 'Find Stores →'}
           </button>
