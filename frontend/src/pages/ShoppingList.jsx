@@ -101,7 +101,7 @@ export default function ShoppingList() {
                 {item.tier && (
                   <span
                     className="text-white text-[9px] font-extrabold tracking-[0.02em] px-2 py-1 rounded-[7px]"
-                    style={{ backgroundColor: TIER_COLORS[item.tier] || '#8a86b8' }}
+                    style={{ backgroundColor: TIER_COLORS[item.tier] || 'var(--text-muted)' }}
                   >
                     {item.tier}
                   </span>
