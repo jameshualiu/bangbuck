@@ -65,3 +65,7 @@ html.dark {
   --map-chip-bg: rgba(13, 11, 26, 0.82);
   --map-chip-text: #c8c3f0;
 }
+
+/* Match CartoDB tile background so unloaded tiles blend in instead of flashing white */
+.leaflet-container { background: #f2efe9; }
+html.dark .leaflet-container { background: #1a1a1a; }

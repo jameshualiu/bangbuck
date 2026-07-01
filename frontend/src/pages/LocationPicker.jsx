@@ -189,7 +189,6 @@ export default function LocationPicker() {
 
   async function handleMapClick({ lat, lng }) {
     setMarkerPos([lat, lng])
-    setCenter([lat, lng])
     const lbl = await reverseGeocode(lat, lng)
     setLabel(lbl)
     if (lbl) setTextInput(lbl)
