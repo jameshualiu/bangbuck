@@ -165,7 +165,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
         <button
           onClick={handleSave}
           disabled={saved || saving}
-          className="text-[12.5px] font-semibold px-[14px] py-2 rounded-[10px] transition-colors"
+          className="btn-push btn-push-sm btn-push-neutral text-[12.5px] font-semibold px-[14px] py-2 rounded-[10px]"
           style={saved
             ? { backgroundColor: 'rgba(117,123,200,0.18)', color: '#4f51a8' }
             : { backgroundColor: 'var(--bg-hover)', color: 'var(--text-primary)' }
@@ -177,8 +177,8 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-[5px] text-[12.5px] font-bold px-[14px] py-2 rounded-[10px] no-underline transition-colors hover:opacity-90"
-          style={{ backgroundColor: '#4f51a8', color: 'var(--bg)' }}
+          className="btn-push btn-push-sm ml-auto inline-flex items-center gap-[5px] text-[12.5px] font-bold px-[14px] py-2 rounded-[10px] no-underline"
+          style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
         >
           View at {result.store_name}
           <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

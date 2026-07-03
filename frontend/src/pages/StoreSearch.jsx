@@ -348,8 +348,8 @@ export default function StoreSearch() {
           <button
             onClick={handleSearch}
             disabled={loading}
-            className="w-full mt-8 py-[15px] rounded-[12px] text-[15px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
-            style={{ backgroundColor: '#4f51a8', color: '#f1ebff' }}
+            className="btn-push w-full mt-8 py-[15px] rounded-[12px] text-[15px] font-bold disabled:opacity-50"
+            style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
           >
             {loading ? 'Searching stores…' : 'Search →'}
           </button>

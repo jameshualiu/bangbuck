@@ -49,6 +49,12 @@ input[type="range"]::-moz-range-thumb {
   --text-faint: #aaa4cf;
   --accent: #4f51a8;
   --accent-light: #757bc8;
+  --btn-bg: #4f51a8;
+  --btn-text: #f1ebff;
+  --push-accent: #383a7e;
+  --push-neutral: #d5c6f3;
+  --chip-active-bg: #ddbdfc;
+  --chip-active-text: #2a2356;
   --map-chip-bg: rgba(255, 255, 255, 0.85);
   --map-chip-text: #2a2356;
 }
@@ -66,10 +72,92 @@ html.dark {
   --text-faint: #6b65a0;
   --accent: #9b9fe8;
   --accent-light: #b8b2f0;
+  --btn-bg: #757bc8;
+  --btn-text: #ffffff;
+  --push-accent: #4a4d9e;
+  --push-neutral: #120e30;
+  --chip-active-bg: #3d3580;
+  --chip-active-text: #ffffff;
   --map-chip-bg: rgba(13, 11, 26, 0.82);
   --map-chip-text: #c8c3f0;
+}
+
+button:not(:disabled) { cursor: pointer; }
+
+/* Polymarket-style press buttons: solid under-shadow, sinks halfway on hover, bottoms out on click */
+.btn-push {
+  --push: 4px;
+  --push-color: var(--push-accent);
+  box-shadow: 0 var(--push) 0 var(--push-color);
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease, opacity 120ms ease;
+  will-change: transform;
+}
+.btn-push-sm { --push: 3px; }
+.btn-push-neutral { --push-color: var(--push-neutral); }
+.btn-push:hover:not(:disabled) {
+  transform: translateY(calc(var(--push) / 2));
+  box-shadow: 0 calc(var(--push) / 2) 0 var(--push-color);
+}
+.btn-push:active:not(:disabled) {
+  transform: translateY(var(--push));
+  box-shadow: 0 0 0 var(--push-color);
+}
+.btn-push:disabled {
+  box-shadow: none;
+  transform: none;
 }
 
 /* Match CartoDB tile background so unloaded tiles blend in instead of flashing white */
 .leaflet-container { background: #f2efe9; }
 html.dark .leaflet-container { background: #1a1a1a; }
+
+/* Map zoom controls — same press-button style as the rest of the app.
+   Selectors need .leaflet-container + both classes to out-rank leaflet.css,
+   which loads after this file in the bundle. */
+.leaflet-container .leaflet-control-zoom.leaflet-bar {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.leaflet-container .leaflet-control-zoom.leaflet-bar a {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  border: none;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  font: bold 18px 'Inter Variable', system-ui, sans-serif;
+  box-shadow: 0 3px 0 var(--push-accent);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  /* glyphs are plain text in a span — double-click-zooming selects them without this */
+  user-select: none;
+}
+.leaflet-container .leaflet-control-zoom.leaflet-bar a + a {
+  margin-top: 7px;
+}
+/* leaflet.css .leaflet-touch rules re-square the inner corners of the first/last
+   button; these higher-specificity selectors keep all four corners rounded */
+.leaflet-container .leaflet-control-zoom.leaflet-bar a:first-child,
+.leaflet-container .leaflet-control-zoom.leaflet-bar a:last-child {
+  border-radius: 10px;
+}
+.leaflet-container .leaflet-control-zoom.leaflet-bar a:hover:not(.leaflet-disabled) {
+  background: var(--btn-bg);
+  transform: translateY(1.5px);
+  box-shadow: 0 1.5px 0 var(--push-accent);
+}
+.leaflet-container .leaflet-control-zoom.leaflet-bar a:active:not(.leaflet-disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--push-accent);
+}
+.leaflet-container .leaflet-control-zoom.leaflet-bar a.leaflet-disabled {
+  background: var(--btn-bg);
+  opacity: 0.55;
+  box-shadow: none;
+  transform: translateY(3px);
+}

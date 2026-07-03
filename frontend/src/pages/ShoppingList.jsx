@@ -71,8 +71,8 @@ export default function ShoppingList() {
             <p className="text-[14px] mb-4" style={{ color: 'var(--text-muted)' }}>Your list is empty.</p>
             <button
               onClick={() => navigate('/')}
-              className="px-6 py-3 rounded-[12px] text-[14px] font-bold transition-opacity hover:opacity-90"
-              style={{ backgroundColor: '#4f51a8', color: '#f1ebff' }}
+              className="btn-push px-6 py-3 rounded-[12px] text-[14px] font-bold"
+              style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
             >
               Find foods →
             </button>

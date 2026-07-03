@@ -178,14 +178,14 @@ export default function Results() {
         </button>
         {locOpen && (
           <div
-            className="absolute rounded-[14px] border"
+            className="absolute rounded-[14px] border overflow-hidden pb-2"
             style={{ top: 'calc(100% + 8px)', right: 0, width: '260px', zIndex: 50, backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 16px 36px rgba(42,35,86,0.24)' }}
           >
             <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-4 pb-2" style={{ color: 'var(--text-faint)' }}>
               SHOPPING NEAR
             </p>
             <button
-              className="w-full text-left px-4 py-3 text-[13px] font-semibold flex items-center justify-between transition-colors hover:bg-[var(--bg-subtle)]"
+              className="w-full text-left px-4 py-[11px] text-[13px] font-semibold flex items-center justify-between transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: 'var(--text-primary)' }}
               onClick={() => setLocOpen(false)}
             >
@@ -197,14 +197,14 @@ export default function Results() {
 
             {recentLocations.filter(l => l.zip_code !== zip_code).length > 0 && (
               <>
-                <div className="border-t mx-4 mt-1 mb-1" style={{ borderColor: 'var(--bg-hover)' }} />
+                <div className="border-t mx-4 my-2" style={{ borderColor: 'var(--bg-hover)' }} />
                 <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-2 pb-1" style={{ color: 'var(--text-faint)' }}>
                   RECENT
                 </p>
                 {recentLocations.filter(l => l.zip_code !== zip_code).map(loc => (
                   <button
                     key={loc.zip_code}
-                    className="w-full text-left px-4 py-[9px] text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-[var(--bg-subtle)]"
+                    className="w-full text-left px-4 py-[10px] text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-[var(--bg-subtle)]"
                     style={{ color: 'var(--text-secondary)' }}
                     onClick={() => {
                       setLocOpen(false)
@@ -220,9 +220,9 @@ export default function Results() {
               </>
             )}
 
-            <div className="border-t mx-4 mt-1" style={{ borderColor: 'var(--bg-hover)' }} />
+            <div className="border-t mx-4 my-2" style={{ borderColor: 'var(--bg-hover)' }} />
             <button
-              className="w-full text-left px-4 py-3 pb-4 text-[13px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+              className="w-full text-left px-4 py-[11px] text-[13px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: 'var(--accent)' }}
               onClick={() => { setLocOpen(false); navigate('/') }}
             >
@@ -262,7 +262,7 @@ export default function Results() {
                   onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSort(opt.key)}
                   className="text-[13px] font-semibold px-[14px] py-[9px] rounded-[10px] text-left transition-colors"
                   style={sort === opt.key
-                    ? { backgroundColor: '#ddbdfc', color: 'var(--text-primary)' }
+                    ? { backgroundColor: 'var(--chip-active-bg)', color: 'var(--chip-active-text)' }
                     : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }
                   }
                 >
@@ -441,8 +441,8 @@ export default function Results() {
               <p className="mb-4" style={{ color: 'var(--text-muted)' }}>Try selecting different tiers or clearing filters.</p>
               <button
                 onClick={() => setSelectedTiers(new Set())}
-                className="text-[13px] font-bold px-5 py-2.5 rounded-[11px] text-white transition-opacity hover:opacity-90"
-                style={{ backgroundColor: '#4f51a8' }}
+                className="btn-push btn-push-sm text-[13px] font-bold px-5 py-2.5 rounded-[11px]"
+                style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
               >
                 Show all foods
               </button>
@@ -500,8 +500,8 @@ export default function Results() {
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="w-full py-[14px] rounded-[12px] text-[15px] font-bold transition-opacity hover:opacity-90 disabled:opacity-50"
-                style={{ backgroundColor: '#4f51a8', color: 'var(--bg)' }}
+                className="btn-push w-full py-[14px] rounded-[12px] text-[15px] font-bold disabled:opacity-50"
+                style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
               >
                 {loginLoading ? 'Signing in…' : 'Sign In & Save'}
               </button>
