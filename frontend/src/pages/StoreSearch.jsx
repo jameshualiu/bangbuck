@@ -33,6 +33,7 @@ export default function StoreSearch() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [expandedMore, setExpandedMore] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(true)
   const [moreSearch, setMoreSearch] = useState('')
 
   const topChains = useMemo(() => {
@@ -127,10 +128,10 @@ export default function StoreSearch() {
       <Navbar />
 
       {/* Body */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="relative flex-1 overflow-hidden">
 
         {/* Map pane */}
-        <div className="flex-1 relative border-r overflow-hidden" style={{ borderColor: 'var(--border-accent)' }}>
+        <div className="absolute inset-0 overflow-hidden">
           <StoreMap
             center={center}
             markerPos={center}
@@ -144,7 +145,7 @@ export default function StoreSearch() {
           />
           {/* Location chip */}
           <div
-            className="absolute left-[18px] bottom-[18px] z-[400] text-[11px] px-[10px] py-[6px] rounded-[8px]"
+            className="max-md:hidden absolute left-[18px] bottom-[18px] z-[400] text-[11px] px-[10px] py-[6px] rounded-[8px]"
             style={{
               fontFamily: "'SF Mono', ui-monospace, monospace",
               color: 'var(--map-chip-text)',
@@ -155,11 +156,24 @@ export default function StoreSearch() {
           </div>
         </div>
 
-        {/* Control panel */}
+        {/* Control panel — floating island on desktop, bottom sheet on mobile */}
         <div
-          className="shrink-0 overflow-y-auto px-7 py-8 flex flex-col"
-          style={{ width: '380px', backgroundColor: 'var(--bg)' }}
+          className={`absolute z-[1000] overflow-y-auto flex flex-col transition-[max-height] duration-300
+            md:top-4 md:right-4 md:bottom-4 md:w-[380px] md:rounded-[20px] md:border md:px-7 md:py-8
+            max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:rounded-t-[20px] max-md:border-t max-md:px-5 max-md:pb-8
+            ${sheetOpen ? 'max-md:max-h-[60vh]' : 'max-md:max-h-[116px] max-md:overflow-hidden'}`}
+          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', boxShadow: '0 0 32px rgba(42,35,86,0.20)' }}
         >
+          {/* Drag handle (mobile only) */}
+          <button
+            type="button"
+            onClick={() => setSheetOpen(o => !o)}
+            aria-expanded={sheetOpen}
+            aria-label={sheetOpen ? 'Collapse panel' : 'Expand panel'}
+            className="md:hidden w-full flex justify-center pt-3 pb-2 shrink-0"
+          >
+            <span className="w-10 h-[5px] rounded-full" style={{ backgroundColor: 'var(--border-accent)' }} />
+          </button>
           <div className="flex items-start justify-between">
             <div>
               <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
