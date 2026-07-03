@@ -66,13 +66,13 @@ frontend/
   src/
     pages/
       Login.jsx, Register.jsx
-      LocationPicker.jsx   ← Leaflet map + radius slider
+      LocationPicker.jsx   ← full-bleed Leaflet map; desktop: navbar search + radius dropdown; mobile: bottom sheet + slider
       StoreSearch.jsx      ← store checkboxes + search bar
       Results.jsx          ← scored tier cards, inline re-search bar, location picker dropdown
       ShoppingList.jsx     ← saved items per user
     components/
       Map.jsx, ProductCard.jsx
-      Navbar.jsx           ← shared app header (72px sticky, avatar, sign-out dropdown, optional center slot)
+      Navbar.jsx           ← shared app header (64px sticky, avatar menu w/ dark-mode toggle, optional center slot)
     api.js               ← axios instance with auto JWT header
     App.jsx              ← React Router v6; only /list requires auth
 ```
