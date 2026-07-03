@@ -31,7 +31,7 @@ export default function Register() {
         style={{ background: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 16px 36px rgba(42,35,86,0.10)' }}
       >
         <h1 className="text-[26px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: 'var(--text-primary)' }}>
-          BangBuck
+          Bangbuck
         </h1>
         <p className="text-[14px] mb-6" style={{ color: 'var(--text-muted)' }}>Create your account</p>
         {error && <p className="text-[13px] mb-4" style={{ color: '#c25c5c' }}>{error}</p>}

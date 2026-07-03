@@ -47,7 +47,7 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
           className="text-[22px] font-extrabold shrink-0"
           style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
         >
-          BangBuck
+          Bangbuck
         </Link>
 
         {/* Optional centered slot (e.g. search bar on /results) */}
