@@ -37,14 +37,14 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
 
   return (
     <header
-      className="sticky top-0 z-40 border-b shrink-0"
-      style={{ background: 'var(--surface)', borderColor: 'var(--border)', height: '72px', position: 'relative' }}
+      className="sticky top-0 z-[1100] border-b shrink-0 h-14 md:h-[64px]"
+      style={{ background: 'var(--surface)', borderColor: 'var(--border)', position: 'relative' }}
     >
-      <div className="flex items-center h-full px-7">
+      <div className="flex items-center h-full px-4 md:px-[26px]">
         {/* Logo */}
         <Link
           to="/"
-          className="text-[22px] font-extrabold shrink-0"
+          className="text-[19px] md:text-[21px] font-extrabold shrink-0"
           style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
         >
           Bangbuck
@@ -53,6 +53,7 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
         {/* Optional centered slot (e.g. search bar on /results) */}
         {center && (
           <div
+            className="max-md:hidden"
             style={{
               position: 'absolute',
               left: '50%',
@@ -66,43 +67,42 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
         )}
 
         {/* Right cluster */}
-        <div className="flex items-center gap-3 ml-auto shrink-0">
-          <button
-            onClick={() => setDark(d => !d)}
-            aria-label="Toggle dark mode"
-            className="w-[38px] h-[38px] rounded-full flex items-center justify-center transition-colors"
-            style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}
-          >
-            {dark ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="5"/>
-                <line x1="12" y1="1" x2="12" y2="3"/>
-                <line x1="12" y1="21" x2="12" y2="23"/>
-                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-                <line x1="1" y1="12" x2="3" y2="12"/>
-                <line x1="21" y1="12" x2="23" y2="12"/>
-                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-              </svg>
-            ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-              </svg>
-            )}
-          </button>
+        <div className="flex items-center gap-3 md:gap-4 ml-auto shrink-0">
+          {!isLoggedIn && (
+            <button
+              onClick={() => setDark(d => !d)}
+              aria-label="Toggle dark mode"
+              className="w-[38px] h-[38px] rounded-full flex items-center justify-center transition-colors"
+              style={{ background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}
+            >
+              {dark ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+              ) : (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+              )}
+            </button>
+          )}
 
           <button
             onClick={() => isLoggedIn ? navigate('/list') : (onLoginClick ? onLoginClick() : navigate('/login'))}
-            className="inline-flex items-center gap-2 h-[38px] px-[14px] rounded-full border transition-colors"
-            style={{ background: 'var(--bg-subtle)', borderColor: 'var(--border)', color: 'var(--text-secondary)', fontSize: '13.5px', fontWeight: 600 }}
+            className="btn-push btn-push-sm inline-flex items-center gap-2 h-[38px] px-[16px] rounded-[10px]"
+            style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)', fontSize: '13.5px', fontWeight: 700 }}
           >
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-            </svg>
             Saved
             {savedCount > 0 && (
-              <span className="text-white text-[11px] font-bold px-[6px] py-[2px] rounded-full" style={{ backgroundColor: '#4f51a8' }}>
+              <span className="text-white text-[11px] font-bold px-[6px] py-[2px] rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.25)' }}>
                 {savedCount}
               </span>
             )}
@@ -121,21 +121,55 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
               </button>
               {avatarOpen && (
                 <div
-                  className="absolute rounded-[12px] border"
+                  className="absolute rounded-[14px] border overflow-hidden py-2"
                   style={{
                     top: 'calc(100% + 8px)',
                     right: 0,
-                    width: '148px',
+                    width: '232px',
                     background: 'var(--surface)',
                     borderColor: 'var(--border-accent)',
                     boxShadow: '0 12px 28px rgba(42,35,86,0.18)',
                   }}
                 >
                   <button
+                    onClick={() => setDark(d => !d)}
+                    role="switch"
+                    aria-checked={dark}
+                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[14px] font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+                    style={{ color: 'var(--text-primary)' }}
+                  >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    Dark mode
+                    <span
+                      className="ml-auto relative inline-block rounded-full transition-colors"
+                      style={{ width: '34px', height: '19px', backgroundColor: dark ? 'var(--btn-bg)' : 'var(--bg-hover)' }}
+                    >
+                      <span
+                        className="absolute rounded-full transition-transform"
+                        style={{
+                          top: '2px',
+                          left: '2px',
+                          width: '15px',
+                          height: '15px',
+                          backgroundColor: '#ffffff',
+                          transform: dark ? 'translateX(15px)' : 'translateX(0)',
+                        }}
+                      />
+                    </span>
+                  </button>
+                  <div className="my-2" style={{ height: '1px', background: 'var(--border)' }} />
+                  <button
                     onClick={() => { setAvatarOpen(false); logout() }}
-                    className="w-full text-left px-4 py-3 text-[13px] font-medium rounded-[12px] transition-colors"
+                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[14px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
                     style={{ color: 'var(--text-secondary)' }}
                   >
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                      <polyline points="16 17 21 12 16 7"/>
+                      <line x1="21" y1="12" x2="9" y2="12"/>
+                    </svg>
                     Sign out
                   </button>
                 </div>
