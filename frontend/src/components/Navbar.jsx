@@ -14,7 +14,7 @@ export function getUserInitials() {
   }
 }
 
-export default function Navbar({ center, savedCount = 0, onLoginClick }) {
+export default function Navbar({ centerWide, savedCount = 0, onLoginClick }) {
   const navigate = useNavigate()
   const isLoggedIn = !!localStorage.getItem('token')
   const initials = getUserInitials()
@@ -40,7 +40,9 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
       className="sticky top-0 z-[1100] border-b shrink-0 h-14 md:h-[64px]"
       style={{ background: 'var(--surface)', borderColor: 'var(--border)', position: 'relative' }}
     >
-      <div className="flex items-center h-full px-4 md:px-[26px]">
+      {/* The row shares the page's 1024px content column on every page,
+          so logo and controls line up with the content below */}
+      <div className="flex items-center h-full w-full max-w-[1024px] mx-auto px-4 md:px-6">
         {/* Logo */}
         <Link
           to="/"
@@ -50,19 +52,10 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
           Bang<span style={{ color: 'var(--accent)' }}>buck</span>
         </Link>
 
-        {/* Optional centered slot (e.g. search bar on /results) */}
-        {center && (
-          <div
-            className="max-md:hidden"
-            style={{
-              position: 'absolute',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              width: '100%',
-              maxWidth: '520px',
-            }}
-          >
-            {center}
+        {/* Search slot: fills the space between logo and right cluster */}
+        {centerWide && (
+          <div className="max-md:hidden flex-1 min-w-0 mx-4 md:mx-6">
+            {centerWide}
           </div>
         )}
 

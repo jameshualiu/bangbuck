@@ -49,6 +49,7 @@ export default function Results() {
   const [sort, setSort] = useState('score')
   const [selectedTiers, setSelectedTiers] = useState(new Set())
   const [locOpen, setLocOpen] = useState(false)
+  const [infoOpen, setInfoOpen] = useState(false)
   const [savedCount, setSavedCount] = useState(0)
   const [searching, setSearching] = useState(false)
   const [pendingItem, setPendingItem] = useState(null)
@@ -57,6 +58,7 @@ export default function Results() {
   const [loginError, setLoginError] = useState('')
   const [loginLoading, setLoginLoading] = useState(false)
   const locRef = useRef(null)
+  const infoRef = useRef(null)
 
   const recentLocations = (() => {
     try {
@@ -68,6 +70,7 @@ export default function Results() {
   useEffect(() => {
     function handleClick(e) {
       if (locRef.current && !locRef.current.contains(e.target)) setLocOpen(false)
+      if (infoRef.current && !infoRef.current.contains(e.target)) setInfoOpen(false)
     }
     document.addEventListener('mousedown', handleClick)
     return () => document.removeEventListener('mousedown', handleClick)
@@ -81,6 +84,14 @@ export default function Results() {
   const filtered = sortResults(
     selectedTiers.size > 0 ? results.filter(r => selectedTiers.has(r.tier)) : results,
     sort
+  )
+
+  const storeNames = [...new Set(results.map(r => r.store_name).filter(Boolean))]
+  const bestCost = results.reduce(
+    (min, r) => r.price_per_protein_gram > 0 && (min === null || r.price_per_protein_gram < min)
+      ? r.price_per_protein_gram
+      : min,
+    null
   )
 
   async function handleSearch() {
@@ -131,14 +142,13 @@ export default function Results() {
     })
   }
 
-  const centerSlot = (
-    <div className="flex items-center gap-2">
-      {/* Search input */}
+  const searchRow = (
+    <div className="flex items-center gap-2.5">
       <div
-        className="flex-1 flex items-center gap-2 px-[14px] py-[10px] rounded-[12px] border"
-        style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-accent)' }}
+        className="flex-1 min-w-[220px] h-[46px] flex items-center gap-2.5 px-[14px] rounded-[12px] border"
+        style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)' }}
       >
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-faint)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
           <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
         </svg>
         <input
@@ -148,7 +158,7 @@ export default function Results() {
           onKeyDown={e => e.key === 'Enter' && handleSearch()}
           disabled={searching}
           placeholder="Search for a food item…"
-          className="flex-1 text-[14px] bg-transparent outline-none placeholder:text-[var(--text-faint)] disabled:opacity-50"
+          className="flex-1 text-[15px] font-medium bg-transparent outline-none placeholder:text-[var(--text-faint)] disabled:opacity-50"
           style={{ color: 'var(--text-primary)' }}
         />
         {searching && (
@@ -158,34 +168,33 @@ export default function Results() {
         )}
       </div>
 
-      {/* Location button */}
+      {/* Location button + dropdown */}
       <div ref={locRef} style={{ position: 'relative' }}>
         <button
           onClick={() => setLocOpen(o => !o)}
           aria-label="Change location"
           aria-expanded={locOpen}
-          className="flex items-center justify-center rounded-[12px] border transition-colors"
-          style={{
-            width: '42px', height: '42px',
-            ...(locOpen
-              ? { backgroundColor: 'var(--bg-hover)', borderColor: 'var(--accent)' }
-              : { backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-accent)' })
-          }}
+          className="btn-push btn-push-sm btn-push-neutral h-[46px] inline-flex items-center gap-2 px-4 rounded-[12px] text-[14.5px] font-semibold"
+          style={{ backgroundColor: 'var(--bg-hover)', color: 'var(--text-primary)' }}
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
             <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" /><circle cx="12" cy="10" r="3" />
+          </svg>
+          <span className="max-w-[160px] truncate">{locationLabel || zip_code || 'Location'}</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+            <polyline points="6 9 12 15 18 9" />
           </svg>
         </button>
         {locOpen && (
           <div
             className="absolute rounded-[14px] border overflow-hidden pb-2"
-            style={{ top: 'calc(100% + 8px)', right: 0, width: '260px', zIndex: 50, backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 16px 36px rgba(42,35,86,0.24)' }}
+            style={{ top: 'calc(100% + 8px)', right: 0, width: '260px', zIndex: 50, backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 16px 36px rgba(2,8,20,0.35)' }}
           >
-            <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-4 pb-2" style={{ color: 'var(--text-faint)' }}>
+            <p className="text-[12px] font-bold tracking-[0.06em] uppercase px-4 pt-4 pb-2" style={{ color: 'var(--text-faint)' }}>
               SHOPPING NEAR
             </p>
             <button
-              className="w-full text-left px-4 py-[11px] text-[13px] font-semibold flex items-center justify-between transition-colors hover:bg-[var(--bg-subtle)]"
+              className="w-full text-left px-4 py-[11px] text-[14px] font-semibold flex items-center justify-between transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: 'var(--text-primary)' }}
               onClick={() => setLocOpen(false)}
             >
@@ -198,13 +207,13 @@ export default function Results() {
             {recentLocations.filter(l => l.zip_code !== zip_code).length > 0 && (
               <>
                 <div className="border-t mx-4 my-2" style={{ borderColor: 'var(--bg-hover)' }} />
-                <p className="text-[11px] font-bold tracking-[0.06em] uppercase px-4 pt-2 pb-1" style={{ color: 'var(--text-faint)' }}>
+                <p className="text-[12px] font-bold tracking-[0.06em] uppercase px-4 pt-2 pb-1" style={{ color: 'var(--text-faint)' }}>
                   RECENT
                 </p>
                 {recentLocations.filter(l => l.zip_code !== zip_code).map(loc => (
                   <button
                     key={loc.zip_code}
-                    className="w-full text-left px-4 py-[10px] text-[13px] font-medium flex items-center gap-2 transition-colors hover:bg-[var(--bg-subtle)]"
+                    className="w-full text-left px-4 py-[10px] text-[14px] font-medium flex items-center gap-2 transition-colors hover:bg-[var(--bg-subtle)]"
                     style={{ color: 'var(--text-secondary)' }}
                     onClick={() => {
                       setLocOpen(false)
@@ -222,7 +231,7 @@ export default function Results() {
 
             <div className="border-t mx-4 my-2" style={{ borderColor: 'var(--bg-hover)' }} />
             <button
-              className="w-full text-left px-4 py-[11px] text-[13px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+              className="w-full text-left px-4 py-[11px] text-[14px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
               style={{ color: 'var(--accent)' }}
               onClick={() => { setLocOpen(false); navigate('/') }}
             >
@@ -235,226 +244,157 @@ export default function Results() {
   )
 
   return (
-    <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-      <Navbar center={centerSlot} savedCount={savedCount} onLoginClick={() => setPendingItem('auth')} />
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--bg)' }}>
+      <Navbar centerWide={searchRow} savedCount={savedCount} onLoginClick={() => setPendingItem('auth')} />
 
-      {/* Body: sidebar + main */}
-      <div className="flex flex-1 overflow-hidden">
+      <div className="max-w-[1024px] mx-auto w-full px-4 md:px-6 pt-6 pb-16">
 
-        {/* Sidebar */}
-        <aside
-          className="w-[300px] shrink-0 border-r overflow-y-auto flex flex-col gap-6 px-[22px] py-6"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
-        >
-          {/* Sort */}
-          <div>
-            <p className="text-[12px] font-bold uppercase tracking-[0.06em] mb-3" style={{ color: 'var(--text-faint)' }}>
-              SORT BY
-            </p>
-            <div className="flex flex-col gap-2" role="radiogroup" aria-label="Sort by">
-              {SORT_OPTIONS.map(opt => (
-                <button
-                  key={opt.key}
-                  role="radio"
-                  aria-checked={sort === opt.key}
-                  tabIndex={0}
-                  onClick={() => setSort(opt.key)}
-                  onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSort(opt.key)}
-                  className="text-[13px] font-semibold px-[14px] py-[9px] rounded-[10px] text-left transition-colors"
-                  style={sort === opt.key
-                    ? { backgroundColor: 'var(--chip-active-bg)', color: 'var(--chip-active-text)' }
-                    : { backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }
-                  }
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
+        {/* Tier legend / filter chips */}
+        <div className="flex flex-wrap items-center gap-2 mb-7">
+          <span className="text-[12px] font-bold tracking-[0.06em] uppercase mr-1" style={{ color: 'var(--text-faint)' }}>
+            Tiers
+          </span>
+          {TIER_ORDER.map(t => {
+            const count = tierCounts[t]
+            const active = selectedTiers.has(t)
+            const dimmed = count === 0 || (selectedTiers.size > 0 && !active)
+            return (
+              <button
+                key={t}
+                disabled={count === 0}
+                aria-pressed={active}
+                aria-label={`${TIERS[t].label}, ${count} foods${active ? ', selected' : ''}`}
+                onClick={() => toggleTier(t)}
+                className="text-[11px] font-extrabold tracking-[0.03em] px-[10px] py-[5px] rounded-[8px] transition-all disabled:cursor-default"
+                style={{
+                  backgroundColor: TIERS[t].color,
+                  color: 'var(--surface)',
+                  opacity: dimmed ? 0.35 : 1,
+                  boxShadow: active ? `0 0 0 2px var(--bg), 0 0 0 4px ${TIERS[t].color}` : 'none',
+                }}
+              >
+                {t}{count > 0 ? ` · ${count}` : ''}
+              </button>
+            )
+          })}
+          {selectedTiers.size > 0 && (
+            <button
+              onClick={() => setSelectedTiers(new Set())}
+              className="text-[13px] font-semibold ml-1"
+              style={{ color: 'var(--accent)' }}
+            >
+              Clear
+            </button>
+          )}
 
-          {/* Tier filter */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <p className="text-[12px] font-bold uppercase tracking-[0.06em]" style={{ color: 'var(--text-faint)' }}>
-                VALUE TIER
-              </p>
-              {selectedTiers.size > 0 && (
-                <button
-                  onClick={() => setSelectedTiers(new Set())}
-                  className="text-[12px] font-semibold"
-                  style={{ color: 'var(--accent)' }}
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-
-            {results.length > 0 && (
-              <div className="flex gap-[2px] h-[9px] rounded-[6px] overflow-hidden mb-3">
-                {TIER_ORDER.filter(t => tierCounts[t] > 0).map(t => (
-                  <div
-                    key={t}
-                    className="rounded-sm"
-                    style={{ flex: tierCounts[t], backgroundColor: TIERS[t].color }}
-                  />
-                ))}
+          {/* Score explainer popover */}
+          <div ref={infoRef} className="relative ml-auto">
+            <button
+              onClick={() => setInfoOpen(o => !o)}
+              aria-label="What the value score means"
+              aria-expanded={infoOpen}
+              className="w-[26px] h-[26px] rounded-full flex items-center justify-center border transition-colors hover:bg-[var(--bg-hover)]"
+              style={{ borderColor: 'var(--border-accent)', color: 'var(--text-muted)' }}
+            >
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </button>
+            {infoOpen && (
+              <div
+                className="absolute rounded-[14px] border p-4"
+                style={{ top: 'calc(100% + 8px)', right: 0, width: '280px', zIndex: 50, backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 16px 36px rgba(2,8,20,0.35)' }}
+              >
+                <p className="text-[14px] font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
+                  What the value score means
+                </p>
+                <p className="text-[12.5px] leading-[1.5] mb-3" style={{ color: 'var(--text-muted)' }}>
+                  A 0–1 score balancing protein you get against what you pay — penalised for excess sugar and heavy processing.
+                </p>
+                <div className="flex flex-col gap-1.5 mb-3">
+                  {TIER_ORDER.map(t => (
+                    <div key={t} className="flex items-center justify-between gap-2">
+                      <span
+                        className="inline-block text-[10.5px] font-extrabold tracking-[0.02em] px-2 py-[3px] rounded-[7px]"
+                        style={{ backgroundColor: TIERS[t].color, color: 'var(--surface)' }}
+                      >
+                        {TIERS[t].label}
+                      </span>
+                      <span className="text-[11.5px]" style={{ color: 'var(--text-faint)' }}>{TIERS[t].range}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="pt-3 border-t" style={{ borderColor: 'var(--bg-hover)' }}>
+                  <p className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                    <strong>Quick read:</strong> aim for ~1g protein per 10–15 cal, and protein higher than sugar.
+                  </p>
+                </div>
               </div>
             )}
-
-            <div className="flex flex-col gap-1">
-              <button
-                role="checkbox"
-                aria-checked={selectedTiers.size === 0}
-                aria-label={`All foods, ${results.length} foods${selectedTiers.size === 0 ? ', selected' : ''}`}
-                tabIndex={0}
-                onClick={() => setSelectedTiers(new Set())}
-                onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && setSelectedTiers(new Set())}
-                className="flex items-center gap-2 text-[13px] font-semibold px-[11px] py-[9px] rounded-[10px] text-left transition-colors"
-                style={selectedTiers.size === 0
-                  ? { border: '1px solid var(--accent)', backgroundColor: 'rgba(79,81,168,0.08)', color: 'var(--text-primary)' }
-                  : { border: '1px solid transparent', color: 'var(--text-primary)' }
-                }
-              >
-                <span className="flex-1">All foods</span>
-                <span style={{ opacity: 0.55, color: 'var(--text-primary)' }}>{results.length}</span>
-              </button>
-
-              {TIER_ORDER.filter(t => tierCounts[t] > 0).map(t => {
-                const active = selectedTiers.has(t)
-                const { color, label } = TIERS[t]
-                return (
-                  <button
-                    key={t}
-                    role="checkbox"
-                    aria-checked={active}
-                    aria-label={`${label}, ${tierCounts[t]} foods${active ? ', selected' : ''}`}
-                    tabIndex={0}
-                    onClick={() => toggleTier(t)}
-                    onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && toggleTier(t)}
-                    className="flex items-center gap-2 text-[13px] font-semibold px-[11px] py-[9px] rounded-[10px] text-left transition-colors"
-                    style={active
-                      ? { border: `1px solid ${color}`, backgroundColor: `${color}1e`, color: 'var(--text-primary)' }
-                      : { border: '1px solid transparent', color: 'var(--text-primary)' }
-                    }
-                  >
-                    <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: color }} />
-                    <span className="flex-1">{label}</span>
-                    <span style={{ opacity: 0.55, color: 'var(--text-primary)' }}>{tierCounts[t]}</span>
-                  </button>
-                )
-              })}
-            </div>
           </div>
+        </div>
 
-          {/* Score explainer */}
-          <div className="rounded-[14px] border p-4" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border)' }}>
-            <p className="text-[13px] font-bold mb-2" style={{ color: 'var(--text-primary)' }}>
-              What the value score means
-            </p>
-            <p className="text-[11.5px] leading-[1.5] mb-3" style={{ color: 'var(--text-muted)' }}>
-              A 0–1 score balancing protein you get against what you pay — penalised for excess sugar and heavy processing.
-            </p>
-            <div className="flex flex-col gap-1.5 mb-3">
-              {TIER_ORDER.map(t => (
-                <div key={t} className="flex items-center justify-between gap-2">
-                  <span
-                    className="inline-block text-white text-[9px] font-extrabold tracking-[0.02em] px-2 py-[3px] rounded-[7px]"
-                    style={{ backgroundColor: TIERS[t].color }}
-                  >
-                    {TIERS[t].label}
-                  </span>
-                  <span className="text-[10.5px]" style={{ color: 'var(--text-faint)' }}>{TIERS[t].range}</span>
-                </div>
-              ))}
-            </div>
-            <div className="pt-3 border-t" style={{ borderColor: 'var(--bg-hover)' }}>
-              <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                <strong>Quick read:</strong> aim for ~1g protein per 10–15 cal, and protein higher than sugar.
-              </p>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main */}
-        <main className="flex-1 overflow-y-auto px-7 py-6 pb-10">
-          <div className="mb-5">
-            <h1 className="text-[20px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
-              High-protein picks near {locationLabel || 'you'}
+        {/* Results header + sort */}
+        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+          <div>
+            <h1 className="font-condensed text-[24px] font-bold" style={{ color: 'var(--text-primary)' }}>
+              {results.length} result{results.length === 1 ? '' : 's'} across {storeNames.length} store{storeNames.length === 1 ? '' : 's'}
             </h1>
-            <p className="text-[13px] mt-1" aria-live="polite" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[14px] mt-1" aria-live="polite" style={{ color: 'var(--text-muted)' }}>
               {selectedTiers.size > 0
-                ? `${filtered.length} of ${results.length} foods · ${selectedTiers.size} tier${selectedTiers.size > 1 ? 's' : ''} selected`
-                : `${results.length} foods ranked · per 100g`
+                ? `${filtered.length} of ${results.length} foods shown · ${selectedTiers.size} tier${selectedTiers.size > 1 ? 's' : ''} selected`
+                : bestCost !== null
+                  ? <>Best value: <span className="font-semibold" style={{ color: 'var(--accent)' }}>${bestCost.toFixed(3)} per gram of protein</span> · {storeNames.join(', ')}</>
+                  : `Ranked per 100g${locationLabel ? ` · near ${locationLabel}` : ''}`
               }
             </p>
           </div>
-
-          {selectedTiers.size > 0 && (
-            <div className="flex flex-wrap items-center gap-2 mb-[18px]">
-              <span className="text-[12px] font-semibold" style={{ color: 'var(--text-muted)' }}>Filtered by</span>
-              {[...selectedTiers].map(t => (
-                <button
-                  key={t}
-                  aria-label={`Remove filter ${TIERS[t]?.label}`}
-                  tabIndex={0}
-                  onClick={() => toggleTier(t)}
-                  onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && toggleTier(t)}
-                  className="inline-flex items-center gap-[7px] text-[12px] font-semibold px-[10px] py-[5px] rounded-full transition-opacity hover:opacity-70"
-                  style={{
-                    color: 'var(--text-primary)',
-                    backgroundColor: `${TIERS[t]?.color}24`,
-                    border: `1px solid ${TIERS[t]?.color}66`,
-                  }}
-                >
-                  <span className="w-[6px] h-[6px] rounded-full shrink-0" style={{ backgroundColor: TIERS[t]?.color }} />
-                  {TIERS[t]?.label}
-                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                    <path d="M2 2l6 6M8 2l-6 6" />
-                  </svg>
-                </button>
-              ))}
-              <button
-                onClick={() => setSelectedTiers(new Set())}
-                className="text-[12px] font-semibold"
-                style={{ color: 'var(--accent)' }}
-              >
-                Clear all
-              </button>
-            </div>
-          )}
-
-          {results.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)' }}>
-              No results found. Try a different search term or select more stores.
-            </p>
-          ) : filtered.length === 0 ? (
-            <div
-              className="flex flex-col items-center text-center rounded-[16px] border py-14 px-6"
-              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+          <label className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--text-muted)' }}>
+            Sort
+            <select
+              value={sort}
+              onChange={e => setSort(e.target.value)}
+              className="text-[14px] font-semibold rounded-[10px] border px-3 py-2 outline-none cursor-pointer"
+              style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
             >
-              <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--bg-hover)' }}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-                </svg>
-              </div>
-              <h3 className="text-[17px] font-bold mb-1" style={{ color: 'var(--text-primary)' }}>No foods in these tiers</h3>
-              <p className="mb-4" style={{ color: 'var(--text-muted)' }}>Try selecting different tiers or clearing filters.</p>
-              <button
-                onClick={() => setSelectedTiers(new Set())}
-                className="btn-push btn-push-sm text-[13px] font-bold px-5 py-2.5 rounded-[11px]"
-                style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
-              >
-                Show all foods
-              </button>
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 gap-4">
-              {filtered.map((r, i) => (
-                <ProductCard key={i} result={r} onSave={() => setSavedCount(c => c + 1)} onAuthRequired={setPendingItem} />
+              {SORT_OPTIONS.map(opt => (
+                <option key={opt.key} value={opt.key}>{opt.label}</option>
               ))}
+            </select>
+          </label>
+        </div>
+
+        {results.length === 0 ? (
+          <p style={{ color: 'var(--text-muted)' }}>
+            No results found. Try a different search term or select more stores.
+          </p>
+        ) : filtered.length === 0 ? (
+          <div
+            className="flex flex-col items-center text-center rounded-[16px] border py-14 px-6"
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+          >
+            <div className="w-12 h-12 rounded-full flex items-center justify-center mb-4" style={{ backgroundColor: 'var(--bg-hover)' }}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+              </svg>
             </div>
-          )}
-        </main>
+            <h3 className="text-[18px] font-bold mb-1" style={{ color: 'var(--text-primary)' }}>No foods in these tiers</h3>
+            <p className="mb-4" style={{ color: 'var(--text-muted)' }}>Try selecting different tiers or clearing filters.</p>
+            <button
+              onClick={() => setSelectedTiers(new Set())}
+              className="btn-push btn-push-sm text-[14px] font-bold px-5 py-2.5 rounded-[11px]"
+              style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
+            >
+              Show all foods
+            </button>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {filtered.map((r, i) => (
+              <ProductCard key={i} result={r} onSave={() => setSavedCount(c => c + 1)} onAuthRequired={setPendingItem} />
+            ))}
+          </div>
+        )}
       </div>
 
       {pendingItem && (

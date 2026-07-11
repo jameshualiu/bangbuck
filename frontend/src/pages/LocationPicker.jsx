@@ -479,7 +479,7 @@ export default function LocationPicker() {
 
   return (
     <div className="h-screen flex flex-col" style={{ backgroundColor: 'var(--bg)' }}>
-      <Navbar center={isMobile ? undefined : centerSlot} />
+      <Navbar centerWide={isMobile ? undefined : centerSlot} />
 
       {/* Body */}
       <div className="relative flex-1 overflow-hidden">
