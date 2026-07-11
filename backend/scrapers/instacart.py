@@ -10,6 +10,26 @@ logger = logging.getLogger(__name__)
 
 DEFAULT_SLUGS = ["safeway", "kroger", "whole-foods", "aldi", "target"]
 
+# Instacart store slug → retailer's own site-search URL. Products from stores
+# not listed here get url=None, and the frontend falls back to a Google search.
+RETAILER_SEARCH_URLS = {
+    "safeway": "https://www.safeway.com/shop/search-results.html?q={q}",
+    "kroger": "https://www.kroger.com/search?query={q}",
+    "whole-foods": "https://www.wholefoodsmarket.com/search?text={q}",
+    "aldi": "https://www.aldi.us/results?q={q}",
+    "target": "https://www.target.com/s?searchTerm={q}",
+    "total-wine-more": "https://www.totalwine.com/search/all?text={q}",
+    "costco": "https://www.costco.com/CatalogSearch?dept=All&keyword={q}",
+    "sprouts": "https://shop.sprouts.com/search?search_term={q}",
+}
+
+
+def _retailer_search_url(slug: str, query: str) -> str | None:
+    template = RETAILER_SEARCH_URLS.get(slug)
+    if not template:
+        return None
+    return template.format(q=urllib.parse.quote_plus(query))
+
 
 class InstacartScraper:
     def search(self, query: str, zip_code: str, slugs: list[str] | None = None) -> list[ProductResult]:
@@ -101,7 +121,7 @@ class InstacartScraper:
         return results
 
 
-def _parse_item(item: dict, store_name: str, query: str = "") -> ProductResult | None:
+def _parse_item(item: dict, slug: str, query: str = "") -> ProductResult | None:
     name = item.get("name", "")
     if not name:
         return None
@@ -129,12 +149,12 @@ def _parse_item(item: dict, store_name: str, query: str = "") -> ProductResult |
     price_per_unit, unit = _extract_unit_price(price, size, per_unit_str)
 
     return ProductResult(
-        store_name=store_name.replace("-", " ").title(),
+        store_name=slug.replace("-", " ").title(),
         product_name=name,
         price=price,
         price_per_unit=price_per_unit,
         unit=unit,
-        url=f"https://www.instacart.com/store/{store_name}/s?q={urllib.parse.quote_plus(query)}",
+        url=_retailer_search_url(slug, query),
     )
 
 
