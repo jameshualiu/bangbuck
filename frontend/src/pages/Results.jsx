@@ -5,11 +5,11 @@ import Navbar from '../components/Navbar'
 import api from '../api'
 
 const TIERS = {
-  'ELITE FUEL':        { color: '#4f9e6a', label: 'Elite',     range: '0.80–1.00' },
-  'SOLID CHOICE':      { color: '#5d83bd', label: 'Solid',     range: '0.50–0.79' },
-  'BUDGET COMPROMISE': { color: '#bb9043', label: 'Budget',    range: '0.20–0.49' },
-  'USE SPARINGLY':     { color: '#c2724a', label: 'Sparingly', range: '0.00–0.19' },
-  'PROCESSED TRAP':    { color: '#c25c5c', label: 'Trap',      range: 'below 0'   },
+  'ELITE FUEL':        { color: 'var(--tier-elite)',     label: 'Elite',     range: '0.80–1.00' },
+  'SOLID CHOICE':      { color: 'var(--tier-solid)',     label: 'Solid',     range: '0.50–0.79' },
+  'BUDGET COMPROMISE': { color: 'var(--tier-budget)',    label: 'Budget',    range: '0.20–0.49' },
+  'USE SPARINGLY':     { color: 'var(--tier-sparingly)', label: 'Sparingly', range: '0.00–0.19' },
+  'PROCESSED TRAP':    { color: 'var(--tier-trap)',      label: 'Trap',      range: 'below 0'   },
 }
 
 const TIER_ORDER = ['ELITE FUEL', 'SOLID CHOICE', 'BUDGET COMPROMISE', 'USE SPARINGLY', 'PROCESSED TRAP']
@@ -460,22 +460,22 @@ export default function Results() {
       {pendingItem && (
         <div
           className="fixed inset-0 flex items-center justify-center z-50 px-4"
-          style={{ backgroundColor: 'rgba(42,35,86,0.45)' }}
+          style={{ backgroundColor: 'rgba(2,8,20,0.55)' }}
           onClick={e => { if (e.target === e.currentTarget) setPendingItem(null) }}
         >
           <div
             className="w-full max-w-sm rounded-[20px] p-8 border"
-            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 16px 36px rgba(42,35,86,0.18)' }}
+            style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 16px 36px rgba(2,8,20,0.35)' }}
           >
-            <h2 className="text-[22px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: 'var(--text-primary)' }}>
+            <h2 className="text-[24px] font-extrabold tracking-[-0.02em] mb-1" style={{ color: 'var(--text-primary)' }}>
               {pendingItem === 'auth' ? 'Sign in' : 'Sign in to save'}
             </h2>
-            <p className="text-[14px] mb-6" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[15px] mb-6" style={{ color: 'var(--text-muted)' }}>
               {pendingItem === 'auth'
                 ? 'Sign in to save items to your list.'
                 : <>Sign in and we'll save <span className="font-semibold" style={{ color: 'var(--accent)' }}>{pendingItem.product_name}</span> to your list.</>}
             </p>
-            {loginError && <p className="text-[13px] mb-4" style={{ color: '#c25c5c' }}>{loginError}</p>}
+            {loginError && <p className="text-[14px] mb-4" style={{ color: 'var(--danger)' }}>{loginError}</p>}
             <form onSubmit={handleLoginAndSave} className="space-y-3">
               <input
                 type="email"
@@ -484,7 +484,7 @@ export default function Results() {
                 onChange={e => setLoginEmail(e.target.value)}
                 required
                 autoComplete="email"
-                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
+                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[15px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
                 style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
               />
               <input
@@ -494,19 +494,19 @@ export default function Results() {
                 onChange={e => setLoginPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[14px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
+                className="w-full px-[14px] py-[13px] rounded-[12px] border text-[15px] outline-none transition-colors focus:border-[var(--accent)] placeholder:text-[var(--text-faint)]"
                 style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
               />
               <button
                 type="submit"
                 disabled={loginLoading}
-                className="btn-push w-full py-[14px] rounded-[12px] text-[15px] font-bold disabled:opacity-50"
+                className="btn-push w-full py-[14px] rounded-[12px] text-[16px] font-bold disabled:opacity-50"
                 style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
               >
                 {loginLoading ? 'Signing in…' : 'Sign In & Save'}
               </button>
             </form>
-            <p className="text-[13px] text-center mt-4" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[14px] text-center mt-4" style={{ color: 'var(--text-muted)' }}>
               No account?{' '}
               <a href="/register" className="font-semibold hover:underline" style={{ color: 'var(--accent)' }}>Register</a>
             </p>

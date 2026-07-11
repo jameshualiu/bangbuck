@@ -50,7 +50,7 @@ export default function LocationPicker() {
   const radius = RADIUS_OPTIONS[radiusIndex]
   const radiusMeters = radius * 1609.34
   const sliderPct = (radiusIndex / (RADIUS_OPTIONS.length - 1)) * 100
-  const sliderTrack = `linear-gradient(to right, #4f51a8 0%, #4f51a8 ${sliderPct}%, var(--bg-hover) ${sliderPct}%, var(--bg-hover) 100%)`
+  const sliderTrack = `linear-gradient(to right, var(--btn-bg) 0%, var(--btn-bg) ${sliderPct}%, var(--bg-hover) ${sliderPct}%, var(--bg-hover) 100%)`
 
   function getRecentLocations() {
     try {
@@ -312,7 +312,7 @@ export default function LocationPicker() {
             onFocus={handleFocus}
             onBlur={handleBlur}
             onKeyDown={handleKeyDown}
-            className="flex-1 min-w-0 text-[14px] bg-transparent outline-none placeholder:text-[var(--text-faint)]"
+            className="flex-1 min-w-0 text-[15px] bg-transparent outline-none placeholder:text-[var(--text-faint)]"
             style={{ color: 'var(--text-primary)' }}
           />
           <div style={{ width: 1, height: 18, background: 'var(--border)', flexShrink: 0 }} />
@@ -336,19 +336,20 @@ export default function LocationPicker() {
               <svg
                 width="16" height="16" viewBox="0 0 24 24" fill="none"
                 className="animate-spin"
+                style={{ color: 'var(--accent)' }}
               >
                 <circle
                   cx="12" cy="12" r="9"
-                  stroke="#4f51a8" strokeWidth="2"
+                  stroke="currentColor" strokeWidth="2"
                   strokeDasharray="28 56" strokeLinecap="round"
                 />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="12" r="3" stroke="#4f51a8" strokeWidth="2" />
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style={{ color: 'var(--accent)' }}>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2" />
                 <path
                   d="M12 2v3M12 19v3M2 12h3M19 12h3"
-                  stroke="#4f51a8" strokeWidth="2" strokeLinecap="round"
+                  stroke="currentColor" strokeWidth="2" strokeLinecap="round"
                 />
               </svg>
             )}
@@ -365,12 +366,12 @@ export default function LocationPicker() {
               top: 'calc(100% + 6px)',
               background: 'var(--surface)',
               border: '1px solid var(--border-accent)',
-              boxShadow: '0 8px 24px rgba(79,81,168,0.12)',
+              boxShadow: '0 8px 24px rgba(40,36,30,0.10)',
             }}
           >
             {suggestions[0]?.kind === 'recent' && (
               <div
-                className="px-[14px] pt-[8px] pb-[4px] text-[11px] font-semibold"
+                className="px-[14px] pt-[8px] pb-[4px] text-[12px] font-semibold"
                 style={{ color: 'var(--text-faint)' }}
               >
                 Recent
@@ -401,11 +402,11 @@ export default function LocationPicker() {
                   </svg>
                 )}
                 <div>
-                  <div className="text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[14px] font-semibold" style={{ color: 'var(--text-primary)' }}>
                     {s.label}
                   </div>
                   {s.subtitle && (
-                    <div className="text-[11px] mt-[1px]" style={{ color: 'var(--text-muted)' }}>
+                    <div className="text-[12px] mt-[1px]" style={{ color: 'var(--text-muted)' }}>
                       {s.subtitle}
                     </div>
                   )}
@@ -415,7 +416,7 @@ export default function LocationPicker() {
 
             {suggestions[0]?.kind === 'nominatim' && (
               <div
-                className="px-[12px] py-[6px] text-[10px] text-right"
+                className="px-[12px] py-[6px] text-[11px] text-right"
                 style={{ color: 'var(--text-faint)', backgroundColor: 'var(--bg-subtle)', borderTop: '1px solid var(--border)' }}
               >
                 Powered by OpenStreetMap
@@ -438,7 +439,7 @@ export default function LocationPicker() {
           onClick={() => setRadiusOpen(o => !o)}
           aria-expanded={radiusOpen}
           aria-label="Search radius"
-          className="flex items-center gap-[6px] rounded-[12px] border px-3 py-[10px] text-[13px] font-semibold transition-colors"
+          className="flex items-center gap-[6px] rounded-[12px] border px-3 py-[10px] text-[14px] font-semibold transition-colors"
           style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border-accent)', color: 'var(--text-primary)' }}
         >
           {radius} mi
@@ -449,13 +450,13 @@ export default function LocationPicker() {
         {radiusOpen && (
           <div
             className="absolute right-0 rounded-[12px] border overflow-hidden py-[6px] z-50"
-            style={{ top: 'calc(100% + 6px)', width: '140px', background: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 8px 24px rgba(79,81,168,0.12)' }}
+            style={{ top: 'calc(100% + 6px)', width: '140px', background: 'var(--surface)', borderColor: 'var(--border-accent)', boxShadow: '0 8px 24px rgba(40,36,30,0.10)' }}
           >
             {RADIUS_OPTIONS.map((r, i) => (
               <button
                 key={r}
                 onClick={() => { setRadiusIndex(i); setRadiusOpen(false) }}
-                className="w-full text-left px-4 py-[9px] text-[13px] transition-colors hover:bg-[var(--bg-subtle)]"
+                className="w-full text-left px-4 py-[9px] text-[14px] transition-colors hover:bg-[var(--bg-subtle)]"
                 style={{ color: i === radiusIndex ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: i === radiusIndex ? 700 : 500 }}
               >
                 {r} mi radius
@@ -468,7 +469,7 @@ export default function LocationPicker() {
       <button
         onClick={handleFindStores}
         disabled={loading}
-        className="btn-push btn-push-sm shrink-0 px-4 py-[10px] rounded-[10px] text-[13px] font-bold disabled:opacity-50"
+        className="btn-push btn-push-sm shrink-0 px-4 py-[10px] rounded-[10px] text-[14px] font-bold disabled:opacity-50"
         style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
       >
         {loading ? 'Finding…' : 'Find Stores'}
@@ -499,7 +500,7 @@ export default function LocationPicker() {
           )}
           {/* Radius label chip */}
           <div
-            className="max-md:hidden absolute left-[18px] bottom-[18px] z-[400] text-[11px] px-[10px] py-[6px] rounded-[8px]"
+            className="max-md:hidden absolute left-[18px] bottom-[18px] z-[400] text-[12px] px-[10px] py-[6px] rounded-[8px]"
             style={{
               fontFamily: "'SF Mono', ui-monospace, monospace",
               color: 'var(--map-chip-text)',
@@ -512,18 +513,18 @@ export default function LocationPicker() {
           {/* First-run hint / error chip (desktop — the mobile sheet has its own) */}
           {!isMobile && (error ? (
             <div
-              className="absolute left-1/2 top-5 -translate-x-1/2 z-[600] rounded-[12px] px-5 py-3 text-[13px] font-semibold text-center"
-              style={{ backgroundColor: 'var(--map-chip-bg)', color: '#c25c5c', backdropFilter: 'blur(6px)', boxShadow: '0 8px 24px rgba(42,35,86,0.14)' }}
+              className="absolute left-1/2 top-5 -translate-x-1/2 z-[600] rounded-[12px] px-5 py-3 text-[14px] font-semibold text-center"
+              style={{ backgroundColor: 'var(--map-chip-bg)', color: 'var(--danger)', backdropFilter: 'blur(6px)', boxShadow: '0 8px 24px rgba(40,36,30,0.14)' }}
             >
               {error}
             </div>
           ) : !markerPos ? (
             <div
               className="absolute left-1/2 top-5 -translate-x-1/2 z-[600] rounded-[12px] px-5 py-3 text-center whitespace-nowrap"
-              style={{ backgroundColor: 'var(--map-chip-bg)', backdropFilter: 'blur(6px)', boxShadow: '0 8px 24px rgba(42,35,86,0.14)' }}
+              style={{ backgroundColor: 'var(--map-chip-bg)', backdropFilter: 'blur(6px)', boxShadow: '0 8px 24px rgba(40,36,30,0.14)' }}
             >
-              <p className="text-[14px] font-bold" style={{ color: 'var(--map-chip-text)' }}>Find the best protein value</p>
-              <p className="text-[12px] mt-[2px] opacity-75" style={{ color: 'var(--map-chip-text)' }}>Drop a pin or search your neighborhood</p>
+              <p className="text-[15px] font-bold" style={{ color: 'var(--map-chip-text)' }}>Find the best protein value</p>
+              <p className="text-[13px] mt-[2px] opacity-75" style={{ color: 'var(--map-chip-text)' }}>Drop a pin or search your neighborhood</p>
             </div>
           ) : null)}
         </div>
@@ -533,7 +534,7 @@ export default function LocationPicker() {
         <div
           className={`absolute z-[1000] bottom-0 left-0 right-0 rounded-t-[20px] border-t px-5 pb-8 overflow-y-auto transition-[max-height] duration-300
             ${sheetOpen ? 'max-h-[60vh]' : 'max-h-[116px] overflow-hidden'}`}
-          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', boxShadow: '0 0 32px rgba(42,35,86,0.20)' }}
+          style={{ backgroundColor: 'var(--bg)', borderColor: 'var(--border)', boxShadow: '0 0 32px rgba(40,36,30,0.20)' }}
         >
           {/* Drag handle */}
           <button
@@ -545,22 +546,22 @@ export default function LocationPicker() {
           >
             <span className="w-10 h-[5px] rounded-full" style={{ backgroundColor: 'var(--border-accent)' }} />
           </button>
-          <h1 className="text-[22px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
+          <h1 className="text-[24px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
             Find the best protein value
           </h1>
-          <p className="text-[14px] mt-[6px] mb-[26px]" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-[15px] mt-[6px] mb-[26px]" style={{ color: 'var(--text-muted)' }}>
             Drop a pin or search your neighborhood
           </p>
 
           {/* Location field */}
-          <label className="block text-[12px] font-semibold mb-2" style={{ color: 'var(--text-muted)' }}>
+          <label className="block text-[13px] font-semibold mb-2" style={{ color: 'var(--text-muted)' }}>
             Location
           </label>
           {renderLocationField(false)}
 
           {/* Radius slider */}
           <div className="flex items-baseline justify-between mt-7 mb-3">
-            <span className="text-[13px]" style={{ color: 'var(--text-muted)' }}>Search radius</span>
+            <span className="text-[14px]" style={{ color: 'var(--text-muted)' }}>Search radius</span>
             <span className="text-[18px] font-bold" style={{ color: 'var(--text-primary)' }}>{radius} mi</span>
           </div>
           <input
@@ -577,7 +578,7 @@ export default function LocationPicker() {
             {RADIUS_OPTIONS.map((r, i) => (
               <span
                 key={r}
-                className="text-[11px] font-medium cursor-pointer"
+                className="text-[12px] font-medium cursor-pointer"
                 style={{ color: i === radiusIndex ? 'var(--accent)' : 'var(--text-faint)' }}
                 onClick={() => setRadiusIndex(i)}
               >
@@ -588,14 +589,14 @@ export default function LocationPicker() {
 
           {/* Error */}
           {error && (
-            <p className="text-[13px] mt-4" style={{ color: '#c25c5c' }}>{error}</p>
+            <p className="text-[14px] mt-4" style={{ color: 'var(--danger)' }}>{error}</p>
           )}
 
           {/* CTA */}
           <button
             onClick={handleFindStores}
             disabled={loading}
-            className="btn-push w-full mt-8 py-[15px] rounded-[12px] text-[15px] font-bold disabled:opacity-50"
+            className="btn-push w-full mt-8 py-[15px] rounded-[12px] text-[16px] font-bold disabled:opacity-50"
             style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
           >
             {loading ? 'Finding stores…' : 'Find Stores →'}

@@ -4,11 +4,11 @@ import Navbar from '../components/Navbar'
 import api from '../api'
 
 const TIER_COLORS = {
-  'ELITE FUEL':        '#4f9e6a',
-  'SOLID CHOICE':      '#5d83bd',
-  'BUDGET COMPROMISE': '#bb9043',
-  'USE SPARINGLY':     '#c2724a',
-  'PROCESSED TRAP':    '#c25c5c',
+  'ELITE FUEL':        'var(--tier-elite)',
+  'SOLID CHOICE':      'var(--tier-solid)',
+  'BUDGET COMPROMISE': 'var(--tier-budget)',
+  'USE SPARINGLY':     'var(--tier-sparingly)',
+  'PROCESSED TRAP':    'var(--tier-trap)',
 }
 
 export default function ShoppingList() {
@@ -42,7 +42,7 @@ export default function ShoppingList() {
           <div>
             <button
               onClick={() => navigate(-1)}
-              className="text-[13px] font-medium mb-[10px] transition-opacity hover:opacity-70"
+              className="text-[14px] font-medium mb-[10px] transition-opacity hover:opacity-70"
               style={{ color: 'var(--text-muted)', background: 'none', border: 'none', padding: 0, cursor: 'pointer' }}
             >
               ← Back to results
@@ -50,14 +50,14 @@ export default function ShoppingList() {
             <h1 className="text-[26px] font-bold tracking-[-0.02em]" style={{ color: 'var(--text-primary)' }}>
               Saved List
             </h1>
-            <p className="text-[13px] mt-1" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-[14px] mt-1" style={{ color: 'var(--text-muted)' }}>
               {items.length} saved items
             </p>
           </div>
           {items.length > 0 && (
             <div className="text-right">
-              <p className="text-[11px]" style={{ color: 'var(--text-faint)' }}>Cart total</p>
-              <p className="text-[20px] font-bold" style={{ color: 'var(--text-primary)' }}>
+              <p className="text-[12px]" style={{ color: 'var(--text-faint)' }}>Cart total</p>
+              <p className="text-[22px] font-bold" style={{ color: 'var(--text-primary)' }}>
                 ${total.toFixed(2)}
               </p>
             </div>
@@ -68,10 +68,10 @@ export default function ShoppingList() {
 
         {!loading && items.length === 0 && (
           <div className="text-center py-16">
-            <p className="text-[14px] mb-4" style={{ color: 'var(--text-muted)' }}>Your list is empty.</p>
+            <p className="text-[15px] mb-4" style={{ color: 'var(--text-muted)' }}>Your list is empty.</p>
             <button
               onClick={() => navigate('/')}
-              className="btn-push px-6 py-3 rounded-[12px] text-[14px] font-bold"
+              className="btn-push px-6 py-3 rounded-[12px] text-[15px] font-bold"
               style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
             >
               Find foods →
@@ -84,15 +84,15 @@ export default function ShoppingList() {
             <div
               key={item.id}
               className="rounded-[14px] border p-[14px] flex items-start gap-3"
-              style={{ background: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 1px 3px rgba(42,35,86,0.07)' }}
+              style={{ background: 'var(--surface)', borderColor: 'var(--border)', boxShadow: '0 1px 3px rgba(40,36,30,0.06)' }}
             >
               <div className="flex-1 min-w-0">
-                <p className="font-semibold text-[14px] leading-[1.3]" style={{ color: 'var(--text-primary)' }}>
+                <p className="font-semibold text-[15px] leading-[1.3]" style={{ color: 'var(--text-primary)' }}>
                   {item.product_name.length > 55 ? item.product_name.slice(0, 55) + '…' : item.product_name}
                 </p>
-                <p className="text-[12px] mt-[3px]" style={{ color: 'var(--text-muted)' }}>{item.store_name}</p>
+                <p className="text-[13px] mt-[3px]" style={{ color: 'var(--text-muted)' }}>{item.store_name}</p>
                 {item.price != null && (
-                  <p className="text-[13px] font-semibold mt-[5px]" style={{ color: 'var(--text-secondary)' }}>
+                  <p className="text-[14px] font-semibold mt-[5px]" style={{ color: 'var(--text-secondary)' }}>
                     ${item.price.toFixed(2)}
                   </p>
                 )}
@@ -100,15 +100,15 @@ export default function ShoppingList() {
               <div className="flex flex-col items-end gap-2 shrink-0">
                 {item.tier && (
                   <span
-                    className="text-white text-[9px] font-extrabold tracking-[0.02em] px-2 py-1 rounded-[7px]"
-                    style={{ backgroundColor: TIER_COLORS[item.tier] || 'var(--text-muted)' }}
+                    className="text-[10.5px] font-extrabold tracking-[0.02em] px-2 py-1 rounded-[7px]"
+                    style={{ backgroundColor: TIER_COLORS[item.tier] || 'var(--text-muted)', color: 'var(--surface)' }}
                   >
                     {item.tier}
                   </span>
                 )}
                 <button
                   onClick={() => handleDelete(item.id)}
-                  className="text-[12px] transition-opacity hover:opacity-70"
+                  className="text-[13px] transition-opacity hover:opacity-70"
                   style={{ color: 'var(--text-faint)' }}
                 >
                   Remove

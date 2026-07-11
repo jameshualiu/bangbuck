@@ -2,11 +2,11 @@ import { useState } from 'react'
 import api from '../api'
 
 const TIERS = {
-  'ELITE FUEL':        { color: '#4f9e6a', label: 'Elite' },
-  'SOLID CHOICE':      { color: '#5d83bd', label: 'Solid' },
-  'BUDGET COMPROMISE': { color: '#bb9043', label: 'Budget' },
-  'USE SPARINGLY':     { color: '#c2724a', label: 'Sparingly' },
-  'PROCESSED TRAP':    { color: '#c25c5c', label: 'Trap' },
+  'ELITE FUEL':        { color: 'var(--tier-elite)', label: 'Elite' },
+  'SOLID CHOICE':      { color: 'var(--tier-solid)', label: 'Solid' },
+  'BUDGET COMPROMISE': { color: 'var(--tier-budget)', label: 'Budget' },
+  'USE SPARINGLY':     { color: 'var(--tier-sparingly)', label: 'Sparingly' },
+  'PROCESSED TRAP':    { color: 'var(--tier-trap)', label: 'Trap' },
 }
 
 export default function ProductCard({ result, onSave, onAuthRequired }) {
@@ -23,7 +23,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
   const prot = result.protein_per_100g || 0
   const ratio = cal > 0 ? prot / cal : 0
   const barPct = Math.min(100, Math.max(6, (ratio / 0.20) * 100))
-  const barColor = ratio >= 0.10 ? '#4f9e6a' : ratio >= 0.066 ? '#bb9043' : '#c25c5c'
+  const barColor = ratio >= 0.10 ? 'var(--tier-elite)' : ratio >= 0.066 ? 'var(--tier-budget)' : 'var(--tier-trap)'
   const densityLabel = `${(ratio * 100).toFixed(1)}g protein / 100 cal`
 
   const viewUrl = result.url ||
@@ -70,24 +70,24 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
   return (
     <div
       className="border rounded-2xl p-[18px] flex flex-col gap-[14px]"
-      style={{ borderColor: 'var(--border)', boxShadow: '0 1px 3px rgba(42,35,86,0.07)', background: 'var(--surface)' }}
+      style={{ borderColor: 'var(--border)', boxShadow: '0 1px 3px rgba(40,36,30,0.06)', background: 'var(--surface)' }}
     >
       {/* Header row */}
       <div className="flex items-start justify-between gap-[14px]">
         <div className="flex flex-col gap-1 flex-1 min-w-0">
           <span
-            className="self-start text-white text-[9px] font-extrabold tracking-[0.02em] px-2 py-1 rounded-[7px]"
-            style={{ backgroundColor: tier.color }}
+            className="self-start text-[10.5px] font-extrabold tracking-[0.02em] px-2 py-1 rounded-[7px]"
+            style={{ backgroundColor: tier.color, color: 'var(--surface)' }}
           >
             {tier.label}
           </span>
           <p className="text-[15px] font-semibold leading-[1.3] mt-0.5" style={{ color: 'var(--text-primary)' }}>
             {name}
           </p>
-          <p className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-[13.5px]" style={{ color: 'var(--text-muted)' }}>
             {result.store_name} · {result.unit}
           </p>
-          <p className="text-[12.5px]">
+          <p className="text-[13.5px]">
             <span className="font-semibold" style={{ color: 'var(--text-secondary)' }}>
               ${result.price_per_unit?.toFixed(2)} / {result.unit}
             </span>
@@ -100,12 +100,12 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
         </div>
         <div className="flex flex-col items-end shrink-0">
           <span
-            className="text-[30px] font-extrabold leading-none"
+            className="font-condensed text-[30px] font-extrabold leading-none"
             style={{ color: tier.color }}
           >
             {typeof result.score === 'number' ? result.score.toFixed(2) : result.score}
           </span>
-          <span className="text-[10px] tracking-[0.04em] uppercase" style={{ color: 'var(--text-faint)' }}>
+          <span className="text-[11px] tracking-[0.04em] uppercase" style={{ color: 'var(--text-faint)' }}>
             VALUE
           </span>
         </div>
@@ -123,11 +123,11 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
               className={`flex flex-col items-center py-[11px] px-[6px] text-center ${i < macros.length - 1 ? 'border-r' : ''}`}
               style={{
                 borderColor: 'var(--bg-hover)',
-                backgroundColor: cell.protein ? 'rgba(79,158,106,0.08)' : undefined,
+                backgroundColor: cell.protein ? 'var(--accent-soft)' : undefined,
               }}
             >
               <span
-                className="text-[16px] leading-none"
+                className="text-[17px] leading-none"
                 style={{
                   color: cell.protein ? 'var(--text-primary)' : 'var(--text-secondary)',
                   fontWeight: cell.protein ? 800 : 700,
@@ -136,7 +136,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
                 {cell.value}
               </span>
               <span
-                className="text-[9.5px] font-semibold uppercase tracking-wide mt-1"
+                className="text-[10.5px] font-semibold uppercase tracking-wide mt-1"
                 style={{ color: 'var(--text-faint)' }}
               >
                 {cell.label}
@@ -144,7 +144,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
             </div>
           ))}
         </div>
-        <p className="text-[9px] text-right mt-1" style={{ color: 'var(--text-faint)' }}>per 100g</p>
+        <p className="text-[10.5px] text-right mt-1" style={{ color: 'var(--text-faint)' }}>per 100g</p>
       </div>
 
       {/* Protein density bar */}
@@ -155,19 +155,19 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
             style={{ width: `${barPct}%`, backgroundColor: barColor }}
           />
         </div>
-        <span className="text-[11.5px] font-bold whitespace-nowrap" style={{ color: barColor }}>
+        <span className="text-[12.5px] font-bold whitespace-nowrap" style={{ color: barColor }}>
           {densityLabel}
         </span>
       </div>
 
-      {/* Action row */}
-      <div className="flex items-center gap-2">
+      {/* Action row: pinned to the card bottom so buttons align across the grid row */}
+      <div className="flex items-center gap-2 mt-auto">
         <button
           onClick={handleSave}
           disabled={saved || saving}
-          className="btn-push btn-push-sm btn-push-neutral text-[12.5px] font-semibold px-[14px] py-2 rounded-[10px]"
+          className="btn-push btn-push-sm btn-push-neutral text-[13.5px] font-semibold px-[14px] py-2 rounded-[10px]"
           style={saved
-            ? { backgroundColor: 'rgba(117,123,200,0.18)', color: '#4f51a8' }
+            ? { backgroundColor: 'var(--bg-hover)', color: 'var(--accent)' }
             : { backgroundColor: 'var(--bg-hover)', color: 'var(--text-primary)' }
           }
         >
@@ -177,7 +177,7 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-push btn-push-sm ml-auto inline-flex items-center gap-[5px] text-[12.5px] font-bold px-[14px] py-2 rounded-[10px] no-underline"
+          className="btn-push btn-push-sm ml-auto inline-flex items-center gap-[5px] text-[13.5px] font-bold px-[14px] py-2 rounded-[10px] no-underline"
           style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)' }}
         >
           View at {result.store_name}

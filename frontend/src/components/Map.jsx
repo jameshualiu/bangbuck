@@ -5,9 +5,11 @@ import 'leaflet/dist/leaflet.css'
 
 const makePin = (color, label = '') => L.divIcon({
   className: '',
-  html: `<div style="position:relative;width:36px;height:36px">
-    ${label ? `<div style="position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,0.96);color:#2a2356;font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,0.18);font-family:system-ui,sans-serif;pointer-events:none;line-height:1.4">${label}</div>` : ''}
-    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="${color}" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+  // color may be a CSS var — SVG attributes can't resolve var(), so it goes on
+  // the wrapper's style and the svg uses fill="currentColor"
+  html: `<div style="position:relative;width:36px;height:36px;color:${color}">
+    ${label ? `<div style="position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,0.96);color:#2b2823;font-size:11px;font-weight:600;padding:2px 6px;border-radius:4px;box-shadow:0 1px 4px rgba(0,0,0,0.18);font-family:system-ui,sans-serif;pointer-events:none;line-height:1.4">${label}</div>` : ''}
+    <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="currentColor" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
       <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
       <circle cx="12" cy="10" r="3" fill="white" stroke="none"/>
     </svg>
@@ -16,11 +18,11 @@ const makePin = (color, label = '') => L.divIcon({
   iconAnchor: [18, 36],
 })
 
-const userPin = makePin('#4f51a8')
+const userPin = makePin('var(--accent)')
 const storeDot = L.divIcon({
   className: '',
-  html: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
-    <circle cx="9" cy="9" r="7" fill="#cbb2fe" stroke="white" stroke-width="2"/>
+  html: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" style="color:var(--text-faint)">
+    <circle cx="9" cy="9" r="7" fill="currentColor" stroke="white" stroke-width="2"/>
   </svg>`,
   iconSize: [18, 18],
   iconAnchor: [9, 9],
@@ -70,14 +72,14 @@ export default function Map({
         <Circle
           center={markerPos}
           radius={radiusMeters}
-          pathOptions={{ color: '#4f51a8', fillColor: '#9fa0ff', fillOpacity: 0.18, weight: 1.5, opacity: 0.5 }}
+          pathOptions={{ color: '#0284c7', fillColor: '#38bdf8', fillOpacity: 0.18, weight: 1.5, opacity: 0.5 }}
         />
       )}
       {stores.map(s => {
         if (!s.lat || !s.lng) return null
         const active = !selectedSlugs || selectedSlugs.has(s.slug)
         const icon = active
-          ? makePin('#757bc8', showLabels ? storeLabel(s.store_name) : '')
+          ? makePin('var(--accent-light)', showLabels ? storeLabel(s.store_name) : '')
           : storeDot
         return (
           <Marker

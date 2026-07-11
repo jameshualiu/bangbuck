@@ -44,10 +44,10 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
         {/* Logo */}
         <Link
           to="/"
-          className="text-[19px] md:text-[21px] font-extrabold shrink-0"
+          className="font-condensed text-[22px] md:text-[24px] font-bold tracking-[0.01em] shrink-0"
           style={{ color: 'var(--text-primary)', textDecoration: 'none' }}
         >
-          Bangbuck
+          Bang<span style={{ color: 'var(--accent)' }}>buck</span>
         </Link>
 
         {/* Optional centered slot (e.g. search bar on /results) */}
@@ -98,11 +98,11 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
           <button
             onClick={() => isLoggedIn ? navigate('/list') : (onLoginClick ? onLoginClick() : navigate('/login'))}
             className="btn-push btn-push-sm inline-flex items-center gap-2 h-[38px] px-[16px] rounded-[10px]"
-            style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)', fontSize: '13.5px', fontWeight: 700 }}
+            style={{ backgroundColor: 'var(--btn-bg)', color: 'var(--btn-text)', fontSize: '14.5px', fontWeight: 700 }}
           >
             Saved
             {savedCount > 0 && (
-              <span className="text-white text-[11px] font-bold px-[6px] py-[2px] rounded-full" style={{ backgroundColor: 'rgba(255,255,255,0.25)' }}>
+              <span className="text-[12px] font-bold px-[6px] py-[2px] rounded-full" style={{ backgroundColor: 'color-mix(in srgb, var(--btn-text) 18%, transparent)', color: 'var(--btn-text)' }}>
                 {savedCount}
               </span>
             )}
@@ -114,8 +114,8 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
                 onClick={() => setAvatarOpen(o => !o)}
                 aria-label="Account menu"
                 aria-expanded={avatarOpen}
-                className="w-[38px] h-[38px] rounded-full flex items-center justify-center text-white text-[14px] font-bold"
-                style={{ background: 'linear-gradient(135deg, #ddbdfc, #757bc8)' }}
+                className="w-[38px] h-[38px] rounded-full flex items-center justify-center text-[15px] font-bold"
+                style={{ background: 'linear-gradient(135deg, var(--accent-light), var(--accent))', color: 'var(--btn-text)' }}
               >
                 {initials}
               </button>
@@ -128,14 +128,14 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
                     width: '232px',
                     background: 'var(--surface)',
                     borderColor: 'var(--border-accent)',
-                    boxShadow: '0 12px 28px rgba(42,35,86,0.18)',
+                    boxShadow: '0 12px 28px rgba(40,36,30,0.16)',
                   }}
                 >
                   <button
                     onClick={() => setDark(d => !d)}
                     role="switch"
                     aria-checked={dark}
-                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[14px] font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
+                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[15px] font-semibold transition-colors hover:bg-[var(--bg-subtle)]"
                     style={{ color: 'var(--text-primary)' }}
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -162,7 +162,7 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
                   <div className="my-2" style={{ height: '1px', background: 'var(--border)' }} />
                   <button
                     onClick={() => { setAvatarOpen(false); logout() }}
-                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[14px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
+                    className="w-full flex items-center gap-3 px-[18px] py-[11px] text-[15px] font-medium transition-colors hover:bg-[var(--bg-subtle)]"
                     style={{ color: 'var(--text-secondary)' }}
                   >
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -178,7 +178,7 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
           ) : onLoginClick ? (
             <button
               onClick={onLoginClick}
-              className="h-[38px] px-[14px] inline-flex items-center rounded-full text-[13.5px] font-semibold transition-colors"
+              className="h-[38px] px-[14px] inline-flex items-center rounded-full text-[14.5px] font-semibold transition-colors hover:bg-[var(--bg-hover)]"
               style={{ color: 'var(--accent)' }}
             >
               Sign in
@@ -186,7 +186,7 @@ export default function Navbar({ center, savedCount = 0, onLoginClick }) {
           ) : (
             <Link
               to="/login"
-              className="h-[38px] px-[14px] inline-flex items-center rounded-full text-[13.5px] font-semibold transition-colors"
+              className="h-[38px] px-[14px] inline-flex items-center rounded-full text-[14.5px] font-semibold transition-colors hover:bg-[var(--bg-hover)]"
               style={{ color: 'var(--accent)', textDecoration: 'none' }}
             >
               Sign in
