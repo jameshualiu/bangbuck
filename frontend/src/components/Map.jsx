@@ -41,6 +41,18 @@ function RecenterMap({ center }) {
   return null
 }
 
+// Flies the map so the search-radius circle fits centered on screen.
+// Fires whenever `trigger` increments (e.g. on "Find Stores").
+function FitRadius({ markerPos, radiusMeters, trigger }) {
+  const map = useMap()
+  useEffect(() => {
+    if (!trigger || !markerPos || !radiusMeters) return
+    const bounds = L.latLng(markerPos).toBounds(radiusMeters * 2)
+    map.flyToBounds(bounds, { padding: [40, 40], duration: 0.8 })
+  }, [trigger])
+  return null
+}
+
 function storeLabel(name) {
   return name?.replace(/\s+#\d+.*$/, '').replace(/\s+-\s+.*$/, '').trim() || ''
 }
@@ -55,6 +67,7 @@ export default function Map({
   showLabels = false,
   lightTheme = false,
   radiusMeters,
+  fitTrigger = 0,
   className = 'w-full h-64 rounded-xl',
   style,
 }) {
@@ -66,6 +79,7 @@ export default function Map({
     <MapContainer center={center} zoom={13} className={className} style={{ zIndex: 0, ...style }}>
       <TileLayer url={tileUrl} attribution='&copy; <a href="https://carto.com/">CARTO</a>' />
       <RecenterMap center={center} />
+      <FitRadius markerPos={markerPos} radiusMeters={radiusMeters} trigger={fitTrigger} />
       <ClickHandler onMapClick={onMapClick} />
       {markerPos && <Marker position={markerPos} icon={userPin} />}
       {markerPos && radiusMeters > 0 && (

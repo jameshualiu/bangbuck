@@ -16,6 +16,7 @@ export default function LocationPicker() {
   const [radiusIndex, setRadiusIndex] = useState(2) // default 5 mi
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  const [fitTrigger, setFitTrigger] = useState(0)
   const [sheetOpen, setSheetOpen] = useState(true)
   const [suggestions, setSuggestions] = useState([])
   const [activeIndex, setActiveIndex] = useState(-1)
@@ -262,6 +263,9 @@ export default function LocationPicker() {
         return
       }
 
+      // Fly the map so the search radius is centered on screen while stores load
+      setFitTrigger(t => t + 1)
+
       const zipParams = new URLSearchParams({ lat, lon: lng, format: 'json' })
       const zipResp = await fetch(`https://nominatim.openstreetmap.org/reverse?${zipParams}`, {
         headers: { 'User-Agent': 'BangBuck/1.0' },
@@ -492,6 +496,7 @@ export default function LocationPicker() {
             onMapClick={loading ? null : handleMapClick}
             lightTheme={!dark}
             radiusMeters={markerPos ? radiusMeters : 0}
+            fitTrigger={fitTrigger}
             className="w-full h-full"
             style={{ borderRadius: 0 }}
           />
