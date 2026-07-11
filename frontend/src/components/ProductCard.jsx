@@ -15,10 +15,6 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
 
   const tier = TIERS[result.tier] || { color: 'var(--text-faint)', label: result.tier }
 
-  const name = result.product_name.length > 55
-    ? result.product_name.slice(0, 55) + '…'
-    : result.product_name
-
   const cal = result.calories_per_100g || 0
   const prot = result.protein_per_100g || 0
   const ratio = cal > 0 ? prot / cal : 0
@@ -81,8 +77,11 @@ export default function ProductCard({ result, onSave, onAuthRequired }) {
           >
             {tier.label}
           </span>
-          <p className="text-[15px] font-semibold leading-[1.3] mt-0.5" style={{ color: 'var(--text-primary)' }}>
-            {name}
+          <p
+            className="marquee-title text-[16px] font-semibold leading-[1.3] mt-0.5"
+            style={{ color: 'var(--text-primary)' }}
+          >
+            <span>{result.product_name}</span>
           </p>
           <p className="text-[13.5px]" style={{ color: 'var(--text-muted)' }}>
             {result.store_name} · {result.unit}
