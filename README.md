@@ -6,7 +6,11 @@
 
 ## Demo
 
-> Screenshots / GIF coming soon — run locally to see the full flow
+![Results page: ground beef search in Jersey City, ranked by Worth-It score](.github/assets/results.png)
+
+*Search "ground beef" for a location and BangBuck ranks every result by a 0–1 Worth-It score, with $/g protein, macros, and a link to the retailer.*
+
+> Not currently deployed: the scraper drives headless Chromium, so it runs locally. A short screen recording is on the to-do list.
 
 ---
 
@@ -78,6 +82,18 @@ Results can be re-sorted by score, protein per serving, protein density, or $/g 
 
 ---
 
+## Known limitations
+
+Being upfront about what this is and isn't:
+
+- **It depends on an undocumented API.** Instacart's internal GraphQL operation names and response shapes can change without notice, which breaks the scraper. `CLAUDE.md` documents how to re-discover them. Check Instacart's terms before using this beyond personal/educational use.
+- **Nutrition matching is approximate.** Each product name is matched to the first USDA Foundation/SR Legacy search hit, so branded and prepared foods can be matched to the wrong generic entry. Scores are a heuristic, not nutrition advice.
+- **Unit handling is imperfect.** Prices quoted per oz, g, or each are normalised to $/g protein, and some edge cases still produce implausible values (e.g. near-zero $/g). Treat those results with suspicion.
+- **Tests hit the live network** (Nominatim, Instacart) rather than mocking, so they are slow and can fail when those services change.
+- **Local only.** SQLite, CORS pinned to `localhost:5173`, no deployment config yet.
+
+---
+
 ## Setup
 
 ```bash
@@ -87,14 +103,12 @@ playwright install chromium
 
 # Frontend
 cd frontend && npm install
+
+# Copy the env template and set SECRET_KEY (used to sign JWTs)
+cp .env.example .env
 ```
 
-USDA API key is optional — `DEMO_KEY` works for development (30 req/hr). Get a free key at [fdc.nal.usda.gov](https://fdc.nal.usda.gov/api-key-signup.html).
-
-```bash
-# .env (optional)
-USDA_API_KEY=your_key_here
-```
+`USDA_API_KEY` is optional — `DEMO_KEY` works for development but is heavily rate limited. Get a free key at [fdc.nal.usda.gov](https://fdc.nal.usda.gov/api-key-signup.html) and set it in `.env`.
 
 ---
 
@@ -108,13 +122,20 @@ uvicorn main:app --reload
 npm run dev
 ```
 
-Backend: `http://localhost:8000` · Frontend: `http://localhost:5173`
+Backend: `http://localhost:8000` (interactive docs at `/docs`) · Frontend: `http://localhost:5173`
+
+### Tests
+
+```bash
+pytest tests/ -v   # live-network tests, see limitations above
+```
 
 ---
 
 ## Planned (Phase 3)
 
+- Mocked/recorded fixtures so tests run offline and in CI
+- Better product-to-USDA matching and unit normalisation
 - Redis + Celery for async background scraping
 - PostgreSQL for production persistence
 - Price history tracking and trend alerts
-- Order/delivery integration
